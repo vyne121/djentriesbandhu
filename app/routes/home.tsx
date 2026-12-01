@@ -94,6 +94,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="intro" id="felfedezes" aria-labelledby="band-heading">
+        <BandBackdrop />
+        <div className="wrap section intro-copy">
+          <p className="kicker">
+            {band.homeBase} · {band.genre}
+          </p>
+          <h2 id="band-heading">A zenekar</h2>
+          {band.shortBio && <p className="lead">{band.shortBio}</p>}
+          {pageAvailable("/epk") && (
+            <Link className="text-link" to="/epk">
+              Sajtóanyag és zenekari infók
+            </Link>
+          )}
+        </div>
+      </section>
+
+
       {(release || band.spotifyArtist) && (
         <section className="release-section">
           <div className="wrap section release-grid">
@@ -124,22 +141,6 @@ export default function Home() {
           </div>
         </section>
       )}
-
-      <section className="intro" id="felfedezes" aria-labelledby="band-heading">
-        <BandBackdrop />
-        <div className="wrap section intro-copy">
-          <p className="kicker">
-            {band.homeBase} · {band.genre}
-          </p>
-          <h2 id="band-heading">A zenekar</h2>
-          {band.shortBio && <p className="lead">{band.shortBio}</p>}
-          {pageAvailable("/epk") && (
-            <Link className="text-link" to="/epk">
-              Sajtóanyag és zenekari infók
-            </Link>
-          )}
-        </div>
-      </section>
 
       {(band.preview || band.bandsintown) && (
         <section className="wrap section">
