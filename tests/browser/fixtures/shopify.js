@@ -5,15 +5,17 @@ class TestContext extends HTMLElement {
     queueMicrotask(() => {
       const template = this.querySelector('template');
       if (!template) return;
-      if (this.getAttribute('type') !== 'product' || this.getAttribute('handle') !== 'unisex-djen-tee') throw new Error('Unexpected product context');
+      const handle = this.getAttribute('handle');
+      if (this.getAttribute('type') !== 'product' || !['unisex-djen-tee', 'trucker-cap'].includes(handle)) throw new Error('Unexpected product context');
+      const isCap = handle === 'trucker-cap';
       this.append(template.content.cloneNode(true));
       this.querySelector('[shopify-loading-placeholder]')?.remove();
-      this.querySelector('shopify-data[query="product.title"]').textContent = 'Teszt póló';
+      this.querySelector('shopify-data[query="product.title"]').textContent = isCap ? 'Teszt sapka' : 'Teszt póló';
       this.querySelector('shopify-data[query="product.description"]').textContent = 'Helyi teszttermék';
       this.querySelector('shopify-money').textContent = '6 000 Ft';
-      this.selected = 'M';
+      this.selected = isCap ? 'Egy méret' : 'M';
       const selector = this.querySelector('shopify-variant-selector');
-      selector.innerHTML = '<label>Méret<select aria-label="Méret"><option>M</option><option>L</option><option>XL</option></select></label>';
+      if (!isCap) selector.innerHTML = '<label>Méret<select aria-label="Méret"><option>M</option><option>L</option><option>XL</option></select></label>';
       selector.addEventListener('change', event => { this.selected = event.target.value; this.update(); });
       this.update();
       this.dispatchEvent(new CustomEvent('data-loaded', { detail: { data: {} } }));
@@ -53,7 +55,7 @@ class TestCart extends HTMLElement {
     list.replaceChildren();
     for (const [size, quantity] of this.lines) {
       const row = document.createElement('label');
-      row.textContent = `Teszt póló / ${size}`;
+      row.textContent = `${size === 'Egy méret' ? 'Teszt sapka' : 'Teszt póló'} / ${size}`;
       const input = document.createElement('input');
       input.type = 'number'; input.min = '1'; input.value = quantity;
       input.setAttribute('aria-label', `${size} mennyiség`);

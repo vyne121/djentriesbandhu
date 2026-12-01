@@ -40,7 +40,8 @@ export default function Privacy() {
           tárgyát és tartalmát a FormSubmit szolgáltatásnak, amely e-mailben
           juttatja el a zenekarhoz. Az űrlap betöltésekor nem létesül kapcsolat
           a FormSubmittal. Az oldal nem menti a kitöltött üzenetet a böngésző
-          tárhelyére. A fizetés és a rendelés kezelése a Shopify pénztárán
+          tárhelyére. A shop megnyitásakor az oldal a Shopify-tól tölti be a
+          termékadatokat. A fizetés és a rendelés kezelése a Shopify pénztárán
           keresztül történik.
         </p>
         <div className="policy-links">

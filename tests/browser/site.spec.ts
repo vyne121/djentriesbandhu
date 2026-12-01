@@ -119,7 +119,6 @@ test("Shopify script failure keeps a real-store fallback", async ({ page }) => {
     route.abort(),
   );
   await page.goto("/shop");
-  await page.getByRole("button", { name: "Shop betöltése" }).click();
   await expect(page.getByRole("status")).toContainText("nem érhető el");
   await expect(
     page.getByRole("link", { name: "Shopify-áruház megnyitása" }),
@@ -219,7 +218,7 @@ test("campaign artwork and the band’s catalog use their supplied assets", asyn
     "https://www.youtube-nocookie.com/embed/ThRdw44lATc?autoplay=0&playsinline=1&hl=hu",
   );
   await page.goto("/shop");
-  await expect(page.getByRole("button", { name: "Shop betöltése" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Shop betöltése" })).toHaveCount(0);
   await expect(page.getByText("Látványterv", { exact: true })).toHaveCount(0);
 });
 

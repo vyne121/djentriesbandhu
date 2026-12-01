@@ -175,7 +175,7 @@ export const band: BandContent = {
   shopify: {
     domain: "https://kz01mb-tv.myshopify.com",
     publicAccessToken: "",
-    productHandles: ["unisex-djen-tee"],
+    productHandles: ["unisex-djen-tee", "trucker-cap"],
     country: "HU",
     language: "HU",
     policies: [],

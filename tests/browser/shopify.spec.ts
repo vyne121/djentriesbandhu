@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
 // These tests check our integration wiring. Live Shopify checkout remains a launch check.
-test("Shopify opt-in, variants, sold-out state and cart use the selected product", async ({ page }) => {
+test("Shopify loads on the shop page and the cart uses the selected variant", async ({ page }) => {
   const external: string[] = [];
   await page.route(/^https:\/\//, async route => {
     external.push(route.request().url());
@@ -14,14 +14,17 @@ test("Shopify opt-in, variants, sold-out state and cart use the selected product
     }
     await route.abort();
   });
-  await page.goto("/shop");
+  await page.goto("/adatvedelem");
   expect(external).toEqual([]);
   await expect(page.locator("shopify-store")).toHaveCount(0);
-  await page.getByRole("button", { name: "Shop betöltése" }).click();
-  await expect(page.getByRole("heading", { name: "Teszt póló", exact: true })).toBeVisible();
+  await page.goto("/shop");
+  const tee = page.locator("article").filter({ has: page.getByRole("heading", { name: "Teszt póló", exact: true }) });
+  const cap = page.locator("article").filter({ has: page.getByRole("heading", { name: "Teszt sapka", exact: true }) });
+  await expect(tee).toBeVisible();
+  await expect(cap).toBeVisible();
   await expect(page.getByRole("status")).toContainText("A készletet és az árakat");
   await expect(page.locator("shopify-store")).toHaveAttribute("store-domain", "https://kz01mb-tv.myshopify.com");
-  await expect(page.locator("shopify-context")).toHaveCount(1);
+  await expect(page.locator("shopify-context")).toHaveCount(2);
   await expect(page.locator("shopify-store")).toHaveAttribute("country", "HU");
   const sizes = page.getByRole("combobox", { name: "Méret" });
   await sizes.selectOption("XL");
@@ -32,7 +35,7 @@ test("Shopify opt-in, variants, sold-out state and cart use the selected product
   await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
   for (const size of ["L", "M"]) {
     await sizes.selectOption(size);
-    await page.getByRole("button", { name: "Kosárba", exact: true }).click();
+    await tee.getByRole("button", { name: "Kosárba", exact: true }).click();
     await expect(cart).toBeVisible();
     await expect(cart.getByRole("spinbutton", { name: `${size} mennyiség`, exact: true })).toHaveValue("1");
     await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
@@ -42,9 +45,13 @@ test("Shopify opt-in, variants, sold-out state and cart use the selected product
   await cart.getByRole("spinbutton", { name: "L mennyiség", exact: true }).press("Tab");
   await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
   await sizes.selectOption("L");
-  await page.getByRole("button", { name: "Kosárba", exact: true }).click();
+  await tee.getByRole("button", { name: "Kosárba", exact: true }).click();
   await expect(cart.getByRole("spinbutton", { name: "L mennyiség", exact: true })).toHaveValue("3");
   await expect(cart.getByRole("spinbutton")).toHaveCount(2);
+  await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
+  await cap.getByRole("button", { name: "Kosárba", exact: true }).click();
+  await expect(cart.getByRole("spinbutton", { name: "Egy méret mennyiség", exact: true })).toHaveValue("1");
+  await expect(cart.getByRole("spinbutton")).toHaveCount(3);
   const checkout = cart.getByRole("link", { name: "Tovább a fizetéshez" });
   await expect(checkout).toHaveAttribute("href", "https://djentries-test.myshopify.com/checkouts/test");
   await checkout.click();

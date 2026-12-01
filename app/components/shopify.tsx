@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import { band, type ShopifyConfig } from "../content";
-import { Button } from "./ui/button";
 import { safeExternalUrl } from "../lib/utils";
 
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -57,7 +56,6 @@ function Store({ config }: { config: ShopifyConfig }) {
   return <><p className="small muted" role="status">{state === "loading" ? "Kínálat betöltése…" : state === "error" ? "A kínálat egy része nem érhető el. Próbáld újra később, vagy nyisd meg a Shopify-áruházat." : "A készletet és az árakat a Shopify szolgáltatja."}</p><div ref={host} />{state === "error" && validShop(config) && <a className="text-link" href={config.domain} target="_blank" rel="noopener noreferrer">Shopify-áruház megnyitása ↗</a>}<p className="small muted mt-6">A fizetés a Shopify biztonságos pénztárában történik.</p><div className="social-links">{config.policies.filter(p => safeExternalUrl(p.url)).map(p => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.label} ↗</a>)}</div></>;
 }
 export function Shopify() {
-  const [active, setActive] = useState(false);
   if (!band.shopify) return <div className="shop-pending"><ShoppingBag size={23} /><div><h3>A webshop hamarosan megnyílik!</h3><p>A termékek a Shopify-áruház csatlakoztatása után lesznek rendelhetők.</p></div></div>;
-  return active ? <Store config={band.shopify} /> : <div className="activation"><ShoppingBag className="accent" /><div><h3>Djentries merch</h3><p>A kínálat betöltésével kapcsolat létesül a Shopify-jal.</p></div><Button onClick={() => setActive(true)}>Shop betöltése</Button></div>;
+  return <Store config={band.shopify} />;
 }
