@@ -23,22 +23,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./components/ui/dialog";
-import "@fontsource/barlow-condensed/latin-ext-600.css";
-import "@fontsource/barlow-condensed/latin-600.css";
-import "@fontsource/barlow-condensed/latin-ext-700.css";
-import "@fontsource/barlow-condensed/latin-700.css";
-import "@fontsource/source-sans-3/latin-ext-400.css";
-import "@fontsource/source-sans-3/latin-400.css";
-import "@fontsource/source-sans-3/latin-ext-600.css";
-import "@fontsource/source-sans-3/latin-600.css";
 import "./styles.css";
 
 export const meta = () => [
-  { title: "Djentries - Modern metalcore / rock" },
+  { title: "DJENTRIES - MODERN METALCORE / ROCK" },
   {
     name: "description",
     content:
-      "Djentries. Modern metalcore / rock. Zenék, koncertek, sajtóanyag és booking egy helyen.",
+      "DJENTRIES. MODERN METALCORE / ROCK. ZENÉK, KONCERTEK, SAJTÓANYAG ÉS BOOKING EGY HELYEN.",
   },
 ];
 export function Layout({ children }: { children: ReactNode }) {
@@ -52,7 +44,7 @@ export function Layout({ children }: { children: ReactNode }) {
           name="robots"
           content={band.preview ? "noindex, nofollow" : "index, follow"}
         />
-        <meta property="og:site_name" content="Djentries" />
+        <meta property="og:site_name" content="DJENTRIES" />
         <meta property="og:type" content="website" />
         <meta
           property="og:image"

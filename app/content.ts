@@ -52,7 +52,7 @@ export type BandContent = {
 // Supply approved facts and account identifiers here. preview=false hides unfinished pages and sections.
 export const band: BandContent = {
   name: "Djentries",
-  genre: "Modern metalcore / rock",
+  genre: "Modern metalcore ∙ rock",
   preview: true,
   siteUrl: "https://djentries.azureflint1.chatgpt.site",
   portrait: "/images/brand/portrait-034.webp",

@@ -1,10 +1,17 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "Gotham";
+  src: url("/fonts/gotham-book.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 @theme {
   --color-background: #101010;
   --color-foreground: #f3f3f3;
   --color-accent: #f25660;
-  --font-sans: "Source Sans 3", sans-serif;
-  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Gotham", sans-serif;
+  --font-display: "Gotham", sans-serif;
 }
 
 :root {
@@ -14,7 +21,7 @@
   --muted: #b8b8b8;
   --line: #343434;
   --bg: #101010;
-  --font-display: "Barlow Condensed", sans-serif;
+  --font-display: "Gotham", sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -27,10 +34,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--paper);
-  font-family: "Source Sans 3", sans-serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-transform: uppercase;
 }
 ::selection {
   background: var(--accent);
@@ -39,6 +47,14 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+a[href^="mailto:"],
+.email-lowercase {
+  text-transform: lowercase;
+}
+input,
+textarea {
+  text-transform: none;
 }
 button {
   font: inherit;
@@ -140,7 +156,7 @@ main:focus {
 .kicker {
   font-size: 11px;
   line-height: 1.6;
-  font-family: "Source Sans 3", sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -326,7 +342,8 @@ main:focus {
   margin-bottom: 3px;
 }
 .release-section {
-  background: #000;
+  background: #fff;
+  color: #111;
 }
 .release-grid {
   display: grid;
@@ -346,6 +363,22 @@ main:focus {
 }
 .release-copy h2 {
   font-size: clamp(50px, 6.3vw, 90px);
+}
+.release-copy h2 img {
+  width: min(100%, 590px);
+  height: auto;
+}
+.release-section .kicker,
+.release-section .small {
+  color: #444;
+}
+.release-section .button-primary {
+  background: #111;
+  color: #fff;
+}
+.release-section .button-primary:hover {
+  background: #b21e30;
+  color: #fff;
 }
 .release-copy p {
   font-size: 16px;
@@ -503,7 +536,6 @@ main:focus {
   align-items: center;
 }
 .booking h2 {
-  text-transform: none;
   font-size: clamp(50px, 5.5vw, 78px);
   letter-spacing: -0.02em;
   line-height: 0.95;
@@ -1066,6 +1098,9 @@ shopify-media img {
   }
   .release-copy h2 {
     font-size: 60px;
+  }
+  .release-copy h2 img {
+    width: min(100%, 470px);
   }
   .video-poster {
     aspect-ratio: 1.3;
@@ -1728,13 +1763,28 @@ shopify-media img {
   text-align: center;
 }
 
+.intro-copy h2 {
+  width: min(56vw, 760px);
+  max-width: 100%;
+  margin-bottom: 14px;
+}
+
+.intro-copy h2 img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .intro-copy .kicker {
   justify-content: center;
+  margin-bottom: 12px;
 }
 
 .intro-copy .lead {
-  max-width: 53ch;
-  font-size: clamp(1.05rem, 1.65vw, 1.25rem);
+  max-width: 50ch;
+  margin: 8px auto 0;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.55;
   color: var(--paper);
 }
 
@@ -1743,6 +1793,209 @@ shopify-media img {
 }
 
 .intro-copy .text-link:hover {
+  border-color: var(--accent);
+}
+
+.about-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  overflow: hidden;
+  background: #101010;
+}
+
+.about-gallery,
+.about-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.about-gallery {
+  pointer-events: none;
+}
+
+.about-photo {
+  position: absolute;
+  display: block;
+  border: 1px solid #ffffff4d;
+  box-shadow: 0 16px 42px #000b;
+}
+
+.about-photo:not(.about-photo-full-band) {
+  z-index: 0;
+  object-fit: cover;
+  filter: grayscale(0.82) contrast(1.06);
+  opacity: 0.84;
+}
+
+.about-photo-full-band {
+  z-index: 2;
+  object-fit: contain;
+  filter: grayscale(0.32) contrast(1.04);
+  border-color: #ffffffa6;
+}
+
+.about-photo-01 {
+  left: 2%; top: 12%; width: 32%; height: 42%;
+  transform: rotate(-2deg);
+}
+
+.about-photo-02 {
+  left: 66%; top: 8%; width: 32%; height: 43%;
+  transform: rotate(2.3deg);
+}
+
+.about-photo-03 {
+  left: 1%; top: 53%; width: 35%; height: 43%;
+  transform: rotate(2.2deg);
+}
+
+.about-photo-04 {
+  left: 64%; top: 54%; width: 34%; height: 43%;
+  transform: rotate(-2.1deg);
+}
+
+.about-photo-05 {
+  left: 33%; top: 0%; width: 34%; height: 31%;
+  transform: rotate(-1.2deg);
+}
+
+.about-photo-06 {
+  left: 5%; top: 0%; width: 18%; height: 24%;
+  transform: rotate(-3deg);
+}
+
+.about-photo-07 {
+  left: 20%; top: 3%; width: 14%; height: 25%;
+  transform: rotate(1deg);
+}
+
+.about-photo-08 {
+  left: 42%; top: 0%; width: 17%; height: 22%;
+  transform: rotate(-1deg);
+}
+
+.about-photo-09 {
+  left: 82%; top: 17%; width: 16%; height: 24%;
+  transform: rotate(2deg);
+}
+
+.about-photo-10 {
+  left: 22%; top: 48%; width: 17%; height: 26%;
+  transform: rotate(-2deg);
+}
+
+.about-photo-11 {
+  left: 40%; top: 51%; width: 14%; height: 22%;
+  transform: rotate(1deg);
+}
+
+.about-photo-12 {
+  left: 80%; top: 52%; width: 16%; height: 25%;
+  transform: rotate(-2deg);
+}
+
+.about-photo-13 {
+  left: 5%; top: 73%; width: 17%; height: 25%;
+  transform: rotate(2deg);
+}
+
+.about-photo-14 {
+  left: 25%; top: 76%; width: 15%; height: 23%;
+  transform: rotate(-1deg);
+}
+
+.about-photo-15 {
+  left: 49%; top: 77%; width: 18%; height: 23%;
+  transform: rotate(3deg);
+}
+
+.about-photo-16 {
+  left: 82%; top: 75%; width: 15%; height: 23%;
+  transform: rotate(-2deg);
+}
+
+.about-photo-17 {
+  left: 1%; top: 34%; width: 17%; height: 25%;
+  transform: rotate(2deg);
+}
+
+.about-photo-18 {
+  left: 40%; top: 30%; width: 16%; height: 24%;
+  transform: rotate(-1deg);
+}
+
+.about-photo-19 {
+  left: 81%; top: 33%; width: 17%; height: 26%;
+  transform: rotate(2deg);
+}
+
+.about-photo-20 {
+  left: 20%; top: 27%; width: 15%; height: 25%;
+  transform: rotate(-3deg);
+}
+
+.about-photo-21 {
+  left: 65%; top: 31%; width: 16%; height: 27%;
+  transform: rotate(2deg);
+}
+
+.about-photo-22 {
+  left: 10%; top: 43%; width: 17%; height: 24%;
+  transform: rotate(-2deg);
+}
+
+.about-photo-23 {
+  left: 72%; top: 40%; width: 17%; height: 23%;
+  transform: rotate(1deg);
+}
+
+.about-photo-24 {
+  left: 47%; top: 57%; width: 15%; height: 24%;
+  transform: rotate(-2deg);
+}
+
+.about-shade {
+  z-index: 1;
+  background: linear-gradient(90deg, #0909098c, #09090940 44%, #0909098c),
+    linear-gradient(0deg, #0909099c, transparent 30%, transparent 70%, #0909099c);
+}
+
+.about-copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-height: 740px;
+}
+
+.about-copy-inner {
+  width: min(100%, 760px);
+  padding: clamp(24px, 5vw, 52px);
+  border-left: 3px solid var(--accent);
+  background: #101010ad;
+  backdrop-filter: blur(8px);
+}
+
+.about-copy h2 {
+  margin: 0 0 16px;
+  font-size: clamp(38px, 5vw, 64px);
+}
+
+.about-copy .lead {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.about-copy .text-link {
+  display: inline-block;
+  margin-top: 20px;
+  border-color: var(--muted);
+}
+
+.about-copy .text-link:hover {
   border-color: var(--accent);
 }
 
@@ -1760,6 +2013,145 @@ shopify-media img {
 }
 
 @media (max-width: 767px) {
+  .intro-copy {
+    min-height: 28rem;
+    padding-block: 48px;
+  }
+  .about-section,
+  .about-copy {
+    min-height: 860px;
+  }
+
+  .about-photo-01 {
+    left: 1%; top: 10%; width: 47%; height: 17%;
+    transform: rotate(-2deg);
+  }
+
+  .about-photo-02 {
+    left: 52%; top: 10%; width: 47%; height: 17%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-03 {
+    left: 0%; top: 74%; width: 48%; height: 18%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-04 {
+    left: 52%; top: 74%; width: 47%; height: 18%;
+    transform: rotate(-2deg);
+  }
+
+  .about-photo-05 {
+    left: 28%; top: 1%; width: 44%; height: 17%;
+    transform: rotate(-1deg);
+  }
+
+  .about-photo-06 {
+    left: 0%; top: 0%; width: 17%; height: 13%;
+    transform: rotate(-3deg);
+  }
+
+  .about-photo-07 {
+    left: 20%; top: 2%; width: 15%; height: 14%;
+    transform: rotate(1deg);
+  }
+
+  .about-photo-08 {
+    left: 39%; top: 1%; width: 17%; height: 12%;
+    transform: rotate(-1deg);
+  }
+
+  .about-photo-09 {
+    left: 82%; top: 3%; width: 17%; height: 13%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-10 {
+    left: 18%; top: 31%; width: 15%; height: 13%;
+    transform: rotate(-2deg);
+  }
+
+  .about-photo-11 {
+    left: 82%; top: 28%; width: 16%; height: 14%;
+    transform: rotate(1deg);
+  }
+
+  .about-photo-12 {
+    left: 0%; top: 51%; width: 16%; height: 13%;
+    transform: rotate(-2deg);
+  }
+
+  .about-photo-13 {
+    left: 9%; top: 84%; width: 17%; height: 13%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-14 {
+    left: 26%; top: 86%; width: 14%; height: 12%;
+    transform: rotate(-1deg);
+  }
+
+  .about-photo-15 {
+    left: 49%; top: 87%; width: 17%; height: 12%;
+    transform: rotate(3deg);
+  }
+
+  .about-photo-16 {
+    left: 83%; top: 85%; width: 15%; height: 12%;
+    transform: rotate(-2deg);
+  }
+
+  .about-photo-17 {
+    left: 1%; top: 32%; width: 16%; height: 15%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-18 {
+    left: 22%; top: 56%; width: 15%; height: 14%;
+    transform: rotate(-1deg);
+  }
+
+  .about-photo-19 {
+    left: 84%; top: 55%; width: 15%; height: 14%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-20 {
+    left: 18%; top: 18%; width: 14%; height: 13%;
+    transform: rotate(-3deg);
+  }
+
+  .about-photo-21 {
+    left: 66%; top: 20%; width: 15%; height: 15%;
+    transform: rotate(2deg);
+  }
+
+  .about-photo-22 {
+    left: 0%; top: 67%; width: 16%; height: 13%;
+    transform: rotate(-2deg);
+  }
+
+  .about-photo-23 {
+    left: 84%; top: 41%; width: 15%; height: 13%;
+    transform: rotate(1deg);
+  }
+
+  .about-photo-24 {
+    left: 50%; top: 59%; width: 15%; height: 14%;
+    transform: rotate(-2deg);
+  }
+  .about-shade {
+    background: #09090980;
+  }
+  .about-copy-inner {
+    padding: 24px;
+  }
+  .intro-copy .lead {
+    max-width: 42ch;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
   .header-inner {
     height: 64px;
   }

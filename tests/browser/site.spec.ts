@@ -204,17 +204,20 @@ test("campaign artwork and the band’s catalog use their supplied assets", asyn
     "src",
     "/images/brand/djentries-wordmark.svg",
   );
-  const intro = page.getByRole("region", { name: "A zenekar" });
+  const intro = page.getByRole("region", { name: "DJENTRIES" });
   await expect(intro.locator("img")).toHaveCount(0);
   await expect(intro.locator("video")).toHaveAttribute(
     "poster",
     "/media/zenekar-montazs.webp",
   );
-  await expect(intro.getByRole("heading", { name: "A zenekar" })).toHaveCSS(
+  await expect(intro.getByRole("heading", { name: "DJENTRIES" })).toHaveCSS(
     "text-align",
-    "center",
+    "left",
   );
-  await expect(page.locator(".release-copy h2")).toHaveText("Ébredj fel");
+  await expect(page.locator(".release-copy h2 img")).toHaveAttribute(
+    "alt",
+    "Ébredj fel",
+  );
   await expect(page.locator(".record-art img")).toHaveCSS("filter", "none");
   await expect(page.locator(".record-art img")).toHaveAttribute(
     "src",
