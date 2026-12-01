@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120">
+<title>ÉBREDJ FEL</title>
+<g fill="#151311">
+<rect x="30" y="40" width="38" height="4"/>
+<rect x="30" y="60" width="38" height="4"/>
+<rect x="30" y="79" width="38" height="4"/>
+<path d="M659 191V193C659 290 585 338 501 360C558 383 620 431 620 526V528C620 633 529 700 393 700H104V0H408C559 0 659 74 659 191ZM567 521C567 428 492 377 387 377H156V652H392C504 652 567 600 567 523ZM606 191C606 103 530 48 410 48H156V329H393C531 329 606 279 606 193Z" transform="translate(92 81) scale(0.06 -0.06)" stroke="#151311" stroke-width="33.333333" stroke-linejoin="round"/>
+<path d="M674 0 443 299C561 315 648 382 648 499V501C648 618 549 700 398 700H104V0H156V290H385L608 0ZM596 497C596 396 509 337 392 337H156V652H395C522 652 596 593 596 499Z" transform="translate(157 81) scale(0.06 -0.06)" stroke="#151311" stroke-width="33.333333" stroke-linejoin="round"/>
+<rect x="222" y="40" width="38" height="4"/>
+<rect x="222" y="60" width="38" height="4"/>
+<rect x="222" y="79" width="38" height="4"/>
+<path d="M709 350V352C709 549 557 700 337 700H104V0H337C557 0 709 153 709 350ZM655 348C655 181 532 48 337 48H156V652H337C532 652 655 516 655 350Z" transform="translate(284 81) scale(0.06 -0.06)" stroke="#151311" stroke-width="33.333333" stroke-linejoin="round"/>
+<path d="M456 228V700H404V224C404 102 338 37 252 37C170 37 123 75 80 148L37 121C80 44 145 -10 249 -10C365 -10 456 71 456 228Z" transform="translate(353 81) scale(0.06 -0.06)" stroke="#151311" stroke-width="33.333333" stroke-linejoin="round"/>
+<path d="M597 652V700H104V0H156V317H552V365H156V652Z" transform="translate(448 81) scale(0.06 -0.06)" stroke="#151311" stroke-width="33.333333" stroke-linejoin="round"/>
+<rect x="509" y="40" width="38" height="4"/>
+<rect x="509" y="60" width="38" height="4"/>
+<rect x="509" y="79" width="38" height="4"/>
+<path d="M567 0V48H156V700H104V0Z" transform="translate(571 81) scale(0.06 -0.06)" stroke="#151311" stroke-width="33.333333" stroke-linejoin="round"/>
+<path d="M 47 32 L 56 22 L 61 22 L 51 32 Z"/>
+</g>
+</svg>

@@ -6,7 +6,7 @@ test("all pages render without overflow or hydration errors", async ({ page }, i
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
     if (path === "/koncertek") await expect(page.locator(".page-heading .lead")).toHaveCount(0);
-    if (path === "/zene") await expect(page.locator("h1")).toHaveText("Tekerd fel a hangerőt!");
+    if (path === "/zene") await expect(page.locator("h1")).toHaveText("Zene");
     await expect(page.locator("html")).toHaveAttribute("lang", "hu");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
@@ -16,7 +16,7 @@ test("all pages render without overflow or hydration errors", async ({ page }, i
   await page.locator("img").evaluateAll(images => images.forEach(image => image.setAttribute("loading", "eager")));
   await page.evaluate(() => Promise.all(Array.from(document.images).map(image => image.decode())));
   for (const image of await page.locator("img").all()) expect(await image.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await page.screenshot({ path: `../${info.project.name}-preview.png`, fullPage: true });
+  await page.screenshot({ path: info.outputPath("homepage.png"), fullPage: true });
 });
 test("missing integrations are honest and no third-party content loads automatically", async ({ page }) => {
   await page.route("**/app/content.ts*", async route => {
@@ -31,7 +31,8 @@ test("missing integrations are honest and no third-party content loads automatic
   await expect(page.getByRole("dialog")).toContainText("Spotify");
   await page.getByRole("button", { name: "Bezárás", exact: true }).click();
   await page.goto("/epk");
-  await expect(page.locator("a[download]")).toHaveCount(0);
+  await expect(page.locator("a[download]")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Zenekari logó letöltése" })).toHaveAttribute("href", "/images/brand/djentries-wordmark.svg");
   await page.goto("/shop");
   await expect(page.getByText("A webshop hamarosan megnyílik!", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Kosárba", exact: true })).toHaveCount(0);
@@ -87,22 +88,19 @@ test("one Spotify iframe persists across internal page navigation", async ({ pag
   await page.getByRole("button", { name: "Lejátszó bezárása és zene leállítása" }).click();
   await expect(page.getByTestId("spotify-player")).toHaveCount(0);
 });
-test("approved branding preserves the whole band, cover colours and honest video/merch labels", async ({ page }) => {
+test("campaign artwork and the band’s catalog use their supplied assets", async ({ page }) => {
   await page.route("https://www.youtube-nocookie.com/**", route => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Video fixture</title>Video" }));
   await page.goto("/");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(7, 28, 24)");
-  await expect(page.getByRole("heading", { name: "Hallgass bele a zenénkbe!", exact: true })).toBeVisible();
   const hero = page.locator(".hero");
-  await expect(hero.locator(".hero-image")).toHaveAttribute("src", /brand\/band-portrait.webp/);
-  await expect(hero.locator(".hero-image")).toHaveCSS("object-fit", "contain");
-  const dimensions = await hero.locator(".hero-image").boundingBox();
-  expect(dimensions).not.toBeNull();
-  expect(dimensions!.width / dimensions!.height).toBeCloseTo(4 / 3, 1);
-  await expect(hero.locator("h1 img")).toHaveAttribute("src", /brand\/wordmark.png/);
-  await expect(hero.locator('img[src*="mascot"]')).toHaveCount(0);
+  await expect(hero.getByRole("heading", { name: "Ébredj fel" })).toBeVisible();
+  await expect(hero.locator(".hero-image")).toHaveAttribute("src", "/images/brand/ebredj-fel.webp");
+  const expectedArt = (page.viewportSize()?.width ?? 1440) < 768 ? "ebredj-fel-mobile.webp" : "ebredj-fel.webp";
+  await expect.poll(() => hero.locator(".hero-image").evaluate((image: HTMLImageElement) => image.currentSrc.split("/").pop())).toBe(expectedArt);
+  await expect(page.locator(".wordmark img")).toHaveAttribute("src", "/images/brand/djentries-wordmark.svg");
+  await expect(page.locator(".intro-portrait")).toHaveAttribute("src", "/images/brand/portrait-034.webp");
   await expect(page.locator(".release-copy h2")).toHaveText("A Szikra");
   await expect(page.locator(".record-art img")).toHaveCSS("filter", "none");
-  await expect(page.locator(".record-art img")).toHaveAttribute("src", /brand\/a-szikra.webp/);
+  await expect(page.locator(".record-art img")).toHaveAttribute("src", "/images/brand/a-szikra.webp");
   await expect(page.locator(".live-photo-pair img")).toHaveCount(2);
   await expect(page.locator(".footer-mascot")).toHaveAttribute("src", /brand\/mascot.webp/);
   await page.getByRole("button", { name: "Végtelen az éj - dalszövegvideó megnyitása" }).click();
@@ -111,7 +109,7 @@ test("approved branding preserves the whole band, cover colours and honest video
   await page.getByRole("button", { name: "Bezárás", exact: true }).click();
   await page.goto("/shop");
   await expect(page.locator(".merch-art img")).toHaveAttribute("src", /brand\/mascot-shirt.svg/);
-  await expect(page.getByText("Látványterv / 01", { exact: true })).toBeVisible();
+  await expect(page.getByText("Látványterv", { exact: true })).toBeVisible();
 });
 
 
