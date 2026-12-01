@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("concert activation waits until JavaScript is ready", async ({
+test("Bandsintown widget starts only after JavaScript is ready", async ({
   browser,
 }, info) => {
   const context = await browser.newContext({
@@ -11,15 +11,18 @@ test("concert activation waits until JavaScript is ready", async ({
     const page = await context.newPage();
     await page.goto("/koncertek");
     await expect(
-      page.getByRole("button", { name: "Koncertek betöltése" }),
-    ).toBeDisabled();
+      page.locator(".bit-widget-initializer"),
+    ).toHaveAttribute("data-artist-name", "ID_15632384");
     await expect(page.locator("iframe")).toHaveCount(0);
+    await expect(
+      page.locator('script[src^="https://widgetv3.bandsintown.com/"]'),
+    ).toHaveCount(0);
   } finally {
     await context.close();
   }
 });
 
-test("real music and social links stay inactive until the visitor chooses an embed", async ({
+test("Bandsintown loads automatically while other embeds wait for visitor action", async ({
   page,
 }) => {
   const external: string[] = [];
@@ -32,9 +35,17 @@ test("real music and social links stay inactive until the visitor chooses an emb
   });
   for (const path of ["/", "/zene", "/epk", "/koncertek"]) {
     await page.goto(path);
-    await expect(page.locator("iframe")).toHaveCount(0);
+    await expect(page.locator(".bit-widget-initializer")).toHaveCount(
+      path === "/" || path === "/koncertek" ? 1 : 0,
+    );
   }
-  expect(external).toEqual([]);
+  await expect
+    .poll(() =>
+      external.some((url) =>
+        url.startsWith("https://widgetv3.bandsintown.com/main.min.js"),
+      ),
+    )
+    .toBe(true);
   await expect(
     page.getByRole("link", { name: "Djentries a Bandsintownon" }),
   ).toHaveAttribute("href", "https://www.bandsintown.com/a/15632384");
@@ -51,10 +62,10 @@ test("real music and social links stay inactive until the visitor chooses an emb
       footer.getByRole("link", { name, exact: true }),
     ).toHaveAttribute("href", href);
   }
-  await page.getByRole("button", { name: "Koncertek betöltése" }).click();
-  await expect(page.locator(".events-frame")).toHaveAttribute(
-    "srcdoc",
-    /data-artist-name="id_15632384"/,
+  await page.goto("/koncertek");
+  await expect(page.locator(".bit-widget-initializer")).toHaveAttribute(
+    "data-artist-name",
+    "ID_15632384",
   );
   await expect
     .poll(() =>
