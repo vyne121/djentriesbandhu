@@ -10,9 +10,14 @@ class TestContext extends HTMLElement {
       const isCap = handle === 'trucker-cap';
       this.append(template.content.cloneNode(true));
       this.querySelector('[shopify-loading-placeholder]')?.remove();
-      this.querySelector('shopify-data[query="product.title"]').textContent = isCap ? 'Teszt sapka' : 'Teszt póló';
-      this.querySelector('shopify-data[query="product.description"]').textContent = 'Helyi teszttermék';
-      this.querySelector('shopify-money').textContent = '6 000 Ft';
+      for (const title of this.querySelectorAll('shopify-data[query="product.title"]')) {
+        title.textContent = isCap ? 'Teszt sapka' : 'Teszt póló';
+      }
+      this.querySelector('shopify-data[query="product.description"]').textContent = isCap ? 'Helyi sapkaleírás' : 'Helyi pólóleírás';
+      for (const money of this.querySelectorAll('shopify-money')) money.textContent = '6 000 Ft';
+      for (const media of this.querySelectorAll('shopify-media')) {
+        media.innerHTML = '<img src="/favicon.svg" alt="Termékfotó">';
+      }
       this.selected = isCap ? 'Egy méret' : 'M';
       const selector = this.querySelector('shopify-variant-selector');
       if (!isCap) selector.innerHTML = '<label>Méret<select aria-label="Méret"><option>M</option><option>L</option><option>XL</option></select></label>';
@@ -24,6 +29,7 @@ class TestContext extends HTMLElement {
   }
   update() {
     const available = this.selected !== 'XL';
+    this.querySelector('shopify-data[query="product.selectedOrFirstAvailableVariant.title"]').textContent = this.selected;
     for (const node of this.querySelectorAll('[shopify-attr--disabled]')) {
       if (node.getAttribute('shopify-attr--disabled') !== '!product.selectedOrFirstAvailableVariant.availableForSale') throw new Error('Unexpected availability binding');
       node.disabled = !available;

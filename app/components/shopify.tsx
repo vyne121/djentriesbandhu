@@ -58,6 +58,61 @@ async function loadProductHandles(config: ShopifyConfig, signal: AbortSignal) {
   return [...handles];
 }
 
+const addToCartButton = `
+  <button type="button" class="button button-primary" data-cart-add
+    shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">
+    <span shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">Kosárba</span>
+    <span shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Elfogyott</span>
+  </button>
+`;
+
+function productCard(handle: string, index: number) {
+  const titleId = `shop-product-title-${index}`;
+  const dialogId = `shop-product-details-${index}`;
+  return `
+    <shopify-context type="product" handle="${escape(handle)}">
+      <template>
+        <article class="shop-product">
+          <div class="shop-product-image">
+            <shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media>
+          </div>
+          <h2><shopify-data query="product.title"></shopify-data></h2>
+          <div class="shop-product-meta">
+            <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
+            <shopify-data class="shop-product-variant" query="product.selectedOrFirstAvailableVariant.title"
+              shopify-attr--data-variant-title="product.selectedOrFirstAvailableVariant.title"></shopify-data>
+          </div>
+          <div class="shop-product-actions">
+            ${addToCartButton}
+            <button type="button" class="button button-outline" data-details-open
+              aria-haspopup="dialog" aria-controls="${dialogId}">Részletek</button>
+          </div>
+          <dialog id="${dialogId}" class="shop-product-details" aria-labelledby="${titleId}">
+            <form method="dialog" class="shop-details-close">
+              <button type="submit" class="button button-outline">Bezárás</button>
+            </form>
+            <div class="shop-details-layout">
+              <div class="shop-product-image">
+                <shopify-media query="product.selectedOrFirstAvailableVariant.image" width="800" height="800"></shopify-media>
+              </div>
+              <div class="shop-details-copy">
+                <h2 id="${titleId}"><shopify-data query="product.title"></shopify-data></h2>
+                <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
+                <shopify-variant-selector></shopify-variant-selector>
+                ${addToCartButton}
+                <p class="shop-product-description"><shopify-data query="product.description"></shopify-data></p>
+              </div>
+            </div>
+          </dialog>
+        </article>
+      </template>
+      <div class="shop-product-skeleton" shopify-loading-placeholder aria-hidden="true">
+        <div class="shop-product-image"></div><span></span><span></span>
+      </div>
+    </shopify-context>
+  `;
+}
+
 function Store({ config }: { config: ShopifyConfig }) {
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState("loading");
@@ -89,7 +144,21 @@ function Store({ config }: { config: ShopifyConfig }) {
           setState("empty");
           return;
         }
-        el.innerHTML = `<shopify-store store-domain="${escape(config.domain)}" public-access-token="${escape(config.publicAccessToken)}" country="${escape(config.country)}" language="${escape(config.language)}"></shopify-store><button class="button button-outline" data-cart-open>Kosár megnyitása</button><div class="shop-products">${handles.map(handle => `<shopify-context type="product" handle="${escape(handle)}"><template><article class="shop-product"><shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media><h2><shopify-data query="product.title"></shopify-data></h2><p><shopify-data query="product.description"></shopify-data></p><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money><shopify-variant-selector></shopify-variant-selector><button class="button button-primary" data-cart-add shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"><span shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">Kosárba</span><span shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Elfogyott</span></button></article></template><p shopify-loading-placeholder>Termék betöltése…</p></shopify-context>`).join("")}</div><shopify-cart id="djentries-cart"><span slot="header">Kosár</span><span slot="checkout-button">Tovább a fizetéshez</span><span slot="empty">A kosarad még üres.</span></shopify-cart>`;
+        el.innerHTML = `
+          <shopify-store
+            store-domain="${escape(config.domain)}"
+            public-access-token="${escape(config.publicAccessToken)}"
+            country="${escape(config.country)}"
+            language="${escape(config.language)}"
+          ></shopify-store>
+          <button type="button" class="button button-outline" data-cart-open>Kosár megnyitása</button>
+          <div class="shop-products">${handles.map(productCard).join("")}</div>
+          <shopify-cart id="djentries-cart">
+            <span slot="header">Kosár</span>
+            <span slot="checkout-button">Tovább a fizetéshez</span>
+            <span slot="empty">A kosarad még üres.</span>
+          </shopify-cart>
+        `;
       } catch {
         fail();
       }
@@ -104,6 +173,10 @@ function Store({ config }: { config: ShopifyConfig }) {
     }
     function click(event: Event) {
       const target = event.target as Element;
+      if (target.closest("[data-details-open]")) {
+        target.closest(".shop-product")?.querySelector("dialog")?.showModal();
+        return;
+      }
       const cart = el.querySelector<CartElement>("shopify-cart");
       if (!cart) return;
       try {
