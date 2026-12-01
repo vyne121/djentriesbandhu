@@ -94,6 +94,12 @@ export const band: BandContent = {
   ],
   releases: [
     {
+      title: "Ébredj fel",
+      kind: "Megjelent",
+      spotify: "https://open.spotify.com/album/3uPh9DWRYDYOACt8iOiVAC",
+      artwork: "/images/brand/ebredj-fel-cover.webp",
+    },
+    {
       title: "A Szikra",
       kind: "Megjelent",
       spotify: "https://open.spotify.com/track/3taDUP2vKAV3r5nefp99oP",
