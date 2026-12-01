@@ -22,7 +22,7 @@ test("Bandsintown widget starts only after JavaScript is ready", async ({
   }
 });
 
-test("Bandsintown loads automatically while other embeds wait for visitor action", async ({
+test("Bandsintown and the lyric video load without opening a dialog", async ({
   page,
 }) => {
   const external: string[] = [];
@@ -75,12 +75,9 @@ test("Bandsintown loads automatically while other embeds wait for visitor action
     )
     .toBe(true);
   await page.goto("/zene");
-  await page
-    .getByRole("button", { name: "Végtelen az éj - dalszövegvideó megnyitása" })
-    .click();
-  await expect(page.getByRole("dialog").locator("iframe")).toHaveAttribute(
+  await expect(page.locator('iframe[title="Ébredj fel – dalszövegvideó"]')).toHaveAttribute(
     "src",
-    "https://www.youtube-nocookie.com/embed/oPYge6KiqLw?autoplay=0",
+    "https://www.youtube-nocookie.com/embed/ThRdw44lATc?autoplay=0&playsinline=1&hl=hu",
   );
 });
 

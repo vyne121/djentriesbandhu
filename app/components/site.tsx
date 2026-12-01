@@ -8,19 +8,11 @@ import {
   Download,
   Mail,
   Phone,
-  Play,
   Radio,
 } from "lucide-react";
 import { band, brandAssets, pageAvailable } from "../content";
 import { Button } from "./ui/button";
 import { ContactForm } from "./contact-form";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "./ui/dialog";
 import { safeExternalUrl } from "../lib/utils";
 
 export function Kicker({ children }: { children: ReactNode }) {
@@ -206,52 +198,20 @@ export function FeaturedVideo() {
       : video.kind === "music"
         ? "Videóklip"
         : "Koncertvideó";
-  const validVideo = !!video.youtubeId && /^[\w-]{11}$/.test(video.youtubeId);
+  if (!video.youtubeId || !/^[\w-]{11}$/.test(video.youtubeId)) {
+    return <p>A videó hamarosan elérhető.</p>;
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <button
-          className="video-poster"
-          aria-label={`${video.title} - ${label.toLowerCase()} megnyitása`}
-        >
-          <img
-            src={video.poster}
-            alt=""
-            width="1000"
-            height="1000"
-            loading="lazy"
-          />
-          <span className="video-shade" />
-          <span className="video-play">
-            <Play fill="currentColor" size={28} />
-          </span>
-          <span className="video-caption">
-            <span className="kicker">{label}</span>
-            <strong>{video.title}</strong>
-            {!validVideo && <span className="small">Hamarosan</span>}
-          </span>
-        </button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogTitle className="dialog-title">
-          {video.title} - {label.toLowerCase()}
-        </DialogTitle>
-        <DialogDescription>
-          {validVideo
-            ? "A lejátszó betöltésével kapcsolat létesül a YouTube-bal. A videó nem indul el automatikusan."
-            : "A dalszövegvideó linkje még nincs megadva. A megjelenés után a videóklip válthatja fel ezen a helyen."}
-        </DialogDescription>
-        {validVideo && (
-          <iframe
-            className="youtube-frame"
-            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=0`}
-            title={`${video.title} - ${label.toLowerCase()}`}
-            allow="encrypted-media; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
-        )}
-      </DialogContent>
-    </Dialog>
+    <iframe
+      className="youtube-frame"
+      src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=0&playsinline=1&hl=hu`}
+      title={`${video.title} – ${label.toLowerCase()}`}
+      loading="eager"
+      referrerPolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; fullscreen; picture-in-picture"
+      allowFullScreen
+    />
   );
 }
 

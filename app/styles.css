@@ -390,69 +390,6 @@ main:focus {
   font-size: 11px;
   max-width: 300px;
 }
-.video-poster {
-  padding: 0;
-  border: 0;
-  text-align: left;
-  display: block;
-  width: 100%;
-  aspect-ratio: 2.25;
-  overflow: hidden;
-  position: relative;
-}
-.video-poster > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: none;
-  transition: transform 0.6s;
-}
-.video-poster:hover > img {
-  transform: scale(1.025);
-}
-.video-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #000b, transparent 90%);
-}
-.video-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: var(--paper);
-  color: var(--bg);
-  width: 76px;
-  height: 76px;
-  display: grid;
-  place-items: center;
-}
-.video-caption {
-  position: absolute;
-  left: 34px;
-  bottom: 30px;
-  right: 34px;
-  display: flex;
-  flex-direction: column;
-}
-.video-caption > .kicker {
-  margin-bottom: 9px;
-  font-size: 9px;
-}
-.video-caption strong {
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1;
-}
-.video-caption > .small {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10px;
-  color: #c1c1c1;
-  margin-top: 12px;
-}
 .shows-section {
   padding-top: 0;
 }
@@ -941,10 +878,12 @@ shopify-media img {
   border: 0;
 }
 .youtube-frame {
+  display: block;
   width: 100%;
-  aspect-ratio: 16/9;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
   border: 0;
-  margin-top: 24px;
+  background: #101010;
 }
 .mobile-nav {
   display: flex;
@@ -1104,28 +1043,6 @@ shopify-media img {
   }
   .release-copy h2 img {
     width: min(100%, 470px);
-  }
-  .video-poster {
-    aspect-ratio: 1.3;
-  }
-  .video-caption {
-    left: 20px;
-    bottom: 20px;
-    right: 20px;
-  }
-  .video-caption strong {
-    font-size: 34px;
-  }
-  .video-caption .kicker {
-    font-size: 8px;
-  }
-  .video-play {
-    width: 56px;
-    height: 56px;
-    top: 43%;
-  }
-  .video-play svg {
-    width: 22px;
   }
   .events-placeholder {
     gap: 20px;
@@ -1308,23 +1225,9 @@ shopify-media img {
 .merch-banner h3 {
   font-size: 52px;
 }
-.video-poster {
-  background: #161616;
-}
 .wordmark img {
   width: 172px;
   height: auto;
-}
-.video-poster {
-  aspect-ratio: 2.25;
-  background: #101010;
-}
-.video-poster > img {
-  object-fit: contain;
-  opacity: 0.85;
-}
-.video-shade {
-  background: linear-gradient(90deg, #101010bb, transparent 60%);
 }
 .merch-art {
   border: 1px solid var(--line);
@@ -1336,17 +1239,9 @@ shopify-media img {
   .wordmark img {
     width: 140px;
   }
-  .video-poster {
-    aspect-ratio: 1.3;
-  }
-  .video-poster > img {
-    object-fit: cover;
-    object-position: center 62%;
-  }
 }
 .record-art > img,
 .album-cover,
-.video-poster,
 .merch-art {
   border: 2px solid var(--paper);
 }
@@ -1614,30 +1509,6 @@ shopify-media img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.campaign-dialog {
-  width: min(390px, calc(100% - 36px));
-  padding: 28px 20px 20px;
-  text-align: center;
-}
-
-.campaign-dialog .dialog-title {
-  margin-bottom: 5px;
-}
-
-.campaign-dialog p {
-  margin-bottom: 14px;
-}
-
-.campaign-dialog video {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: min(55svh, 510px);
-  margin: 0 auto 12px;
-  background: #000;
-  aspect-ratio: 9 / 16;
 }
 
 .header-inner {
@@ -2000,10 +1871,6 @@ shopify-media img {
 
 .about-copy .text-link:hover {
   border-color: var(--accent);
-}
-
-.video-section {
-  background: #181818;
 }
 
 .page-heading h1 {

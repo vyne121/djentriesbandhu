@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { Play } from "lucide-react";
 import { band, brandAssets, pageAvailable } from "../content";
 import {
   Booking,
@@ -8,14 +7,6 @@ import {
   SectionHeader,
 } from "../components/site";
 import { ListenButton } from "../components/player";
-import { Button } from "../components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "../components/ui/dialog";
 import { BandBackdrop } from "../components/band-backdrop";
 import { Events } from "../components/events";
 import { pageMeta } from "../lib/meta";
@@ -23,7 +14,7 @@ import { pageMeta } from "../lib/meta";
 export const meta = () =>
   pageMeta(
     "Ébredj fel",
-    "Ébredj fel – videórészlet a budapesti Djentriestől. Zenék, koncertdátumok és sajtóanyag.",
+    "Ébredj fel – dalszövegvideó a budapesti Djentriestől. Zenék, koncertdátumok és sajtóanyag.",
     "/",
   );
 
@@ -92,32 +83,8 @@ export default function Home() {
                 height="120"
               />
             </h1>
+            <FeaturedVideo />
             <div className="hero-actions">
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button>
-                    <Play size={16} fill="currentColor" />
-                    Videórészlet
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="campaign-dialog">
-                  <DialogTitle className="dialog-title">Ébredj fel</DialogTitle>
-                  <DialogDescription>
-                    Részlet a Djentries videójából.
-                  </DialogDescription>
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={campaign.videoPoster}
-                    src={campaign.video}
-                    aria-label="Ébredj fel – videórészlet"
-                  />
-                  <a className="text-link" href={campaign.video}>
-                    Videórészlet megnyitása
-                  </a>
-                </DialogContent>
-              </Dialog>
               <ListenButton label="Hallgass minket!" outline />
             </div>
           </div>
@@ -224,15 +191,6 @@ export default function Home() {
               ))}
             </div>
           )}
-        </section>
-      )}
-
-      {(band.preview || band.video.youtubeId) && (
-        <section className="video-section">
-          <div className="wrap section">
-            <SectionHeader title="Videó" />
-            <FeaturedVideo />
-          </div>
         </section>
       )}
 

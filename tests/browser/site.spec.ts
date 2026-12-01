@@ -224,15 +224,10 @@ test("campaign artwork and the band’s catalog use their supplied assets", asyn
     "/images/brand/ebredj-fel-cover.webp",
   );
   await expect(page.locator(".footer-mascot")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Végtelen az éj - dalszövegvideó megnyitása" })
-    .click();
-  await expect(page.getByRole("dialog")).toContainText("dalszövegvideó");
-  await expect(page.getByRole("dialog").locator("iframe")).toHaveAttribute(
+  await expect(page.locator('iframe[title="Ébredj fel – dalszövegvideó"]')).toHaveAttribute(
     "src",
-    "https://www.youtube-nocookie.com/embed/oPYge6KiqLw?autoplay=0",
+    "https://www.youtube-nocookie.com/embed/ThRdw44lATc?autoplay=0&playsinline=1&hl=hu",
   );
-  await page.getByRole("button", { name: "Bezárás", exact: true }).click();
   await page.goto("/shop");
   await expect(page.locator(".merch-art img")).toHaveAttribute(
     "src",

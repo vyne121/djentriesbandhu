@@ -22,16 +22,15 @@ export default function Privacy() {
         )}
         <h2>Külső tartalmak</h2>
         <p>
-          A Spotify-lejátszó, a Bandsintown-koncertlista, a YouTube-videó és a
-          Shopify-áruház a hozzájuk tartozó gomb megnyomása után létesít
-          kapcsolatot a szolgáltatóval. Ezek a szolgáltatók a saját adatkezelési
-          feltételeik szerint működnek.
+          A YouTube-lejátszó és a Bandsintown-koncertlista az őket megjelenítő
+          oldallal együtt betöltődik, és ekkor kapcsolatot létesít a
+          szolgáltatóval. A videó lejátszása kattintásra indul. A Spotify-lejátszó
+          a hozzá tartozó gomb megnyomásakor töltődik be. A külső szolgáltatók
+          a saját adatkezelési feltételeik szerint működnek.
         </p>
         <p>
-          A hozzájárulást nem tároljuk a böngészőben. A lejátszót a bezárás
-          gombbal állíthatod le; az újratöltés minden beágyazott tartalmat
-          kikapcsol. A megnyitott Spotify-lejátszó belső oldalváltáskor
-          működésben marad.
+          A megnyitott Spotify-lejátszó belső oldalváltáskor működésben marad.
+          A bezárás gombbal állíthatod le.
         </p>
         <h2>Kapcsolat és vásárlás</h2>
         <p>

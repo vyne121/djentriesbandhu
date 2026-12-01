@@ -1,25 +1,17 @@
 import { test, expect } from "@playwright/test";
 
-test("the campaign preview loads on demand and closes with focus restored", async ({ page }) => {
-  const requests: string[] = [];
-  page.on("request", request => {
-    if (request.url().endsWith("/media/ebredj-fel-preview.mp4")) requests.push(request.url());
-  });
+test("the campaign video embeds immediately with autoplay disabled", async ({ page }) => {
+  const url = "https://www.youtube-nocookie.com/embed/ThRdw44lATc?autoplay=0&playsinline=1&hl=hu";
+  await page.route(url, route =>
+    route.fulfill({ contentType: "text/html", body: "<title>Video fixture</title>" }),
+  );
 
+  const request = page.waitForRequest(url);
   await page.goto("/");
-  expect(requests).toEqual([]);
+  await request;
 
-  const trigger = page.getByRole("button", { name: "Videórészlet", exact: true });
-  await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Ébredj fel" });
-  const video = dialog.locator("video");
-
+  const video = page.locator('.hero iframe[title="Ébredj fel – dalszövegvideó"]');
   await expect(video).toBeVisible();
-  await expect.poll(() => video.evaluate((media: HTMLVideoElement) => media.duration)).toBeGreaterThan(10);
-  expect(requests.length).toBeGreaterThan(0);
-  expect(await video.evaluate((media: HTMLVideoElement) => media.paused)).toBe(true);
-
-  await page.keyboard.press("Escape");
-  await expect(video).toHaveCount(0);
-  await expect(trigger).toBeFocused();
+  await expect(video).toHaveAttribute("src", url);
+  await expect(page.locator("iframe.youtube-frame")).toHaveCount(1);
 });

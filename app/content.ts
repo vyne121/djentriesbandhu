@@ -42,7 +42,6 @@ export type BandContent = {
     kind: "lyric" | "music" | "live";
     title: string;
     youtubeId: string | null;
-    poster: string;
   };
   downloads: Download[];
   shopify: ShopifyConfig | null;
@@ -143,9 +142,8 @@ export const band: BandContent = {
   },
   video: {
     kind: "lyric",
-    title: "Végtelen az éj",
-    youtubeId: "oPYge6KiqLw",
-    poster: "/images/brand/vegtelen-az-ej.webp",
+    title: "Ébredj fel",
+    youtubeId: "ThRdw44lATc",
   },
   downloads: [
     {
@@ -182,8 +180,6 @@ export const brandAssets = {
     title: "/images/brand/ebredj-fel-title.svg",
     artwork: "/images/brand/ebredj-fel.webp",
     mobileArtwork: "/images/brand/ebredj-fel-mobile.webp",
-    video: "/media/ebredj-fel-preview.mp4",
-    videoPoster: "/images/brand/ebredj-fel-preview.webp",
   },
 };
 
