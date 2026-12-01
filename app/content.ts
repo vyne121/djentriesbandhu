@@ -171,7 +171,6 @@ export const band: BandContent = {
 
 export const brandAssets = {
   wordmark: "/images/brand/djentries-wordmark.svg",
-  mascot: "/images/brand/mascot.webp",
   merchPreview: "/images/brand/mascot-shirt.svg",
   campaign: {
     title: "/images/brand/ebredj-fel-title.svg",

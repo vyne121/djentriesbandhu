@@ -147,21 +147,12 @@ function Footer() {
                 loading="lazy"
               />
             </Link>
-            <img
-              className="footer-mascot"
-              src={brandAssets.mascot}
-              alt=""
-              width="800"
-              height="800"
-              loading="lazy"
-            />
           </div>
           <SocialLinks />
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Djentries</span>
           <div>
-            {band.preview && <span>Privát előnézet</span>}
             {pageAvailable("/adatvedelem") && (
               <Link to="/adatvedelem">Adatvédelem</Link>
             )}
