@@ -51,7 +51,12 @@ test("Shopify loads on the shop page and the cart uses the selected variant", as
   await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
   await tee.getByRole("button", { name: "Részletek" }).click();
   const teeDetails = page.getByRole("dialog", { name: "Teszt póló" });
-  await expect(teeDetails.getByText("Helyi pólóleírás")).toBeVisible();
+  const description = teeDetails.locator(".shop-product-description");
+  await expect(description.locator("p > strong")).toHaveText("Helyi pólóleírás");
+  await expect(description.locator("p > br")).toHaveCount(1);
+  await expect(description.getByRole("listitem")).toHaveText("Pamut");
+  await expect(description.getByRole("list")).toHaveCSS("list-style-type", "disc");
+  await expect(description.getByRole("link", { name: "Mérettáblázat" })).toHaveAttribute("href", "#meret");
   const sizes = teeDetails.getByRole("combobox", { name: "Méret" });
   await sizes.selectOption("XL");
   await expect(teeDetails.getByRole("button", { name: "Elfogyott", exact: true })).toBeDisabled();

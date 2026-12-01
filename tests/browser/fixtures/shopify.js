@@ -13,7 +13,9 @@ class TestContext extends HTMLElement {
       for (const title of this.querySelectorAll('shopify-data[query="product.title"]')) {
         title.textContent = isCap ? 'Teszt sapka' : 'Teszt póló';
       }
-      this.querySelector('shopify-data[query="product.description"]').textContent = isCap ? 'Helyi sapkaleírás' : 'Helyi pólóleírás';
+      this.querySelector('shopify-data[query="product.descriptionHtml"]').innerHTML = isCap
+        ? '<p>Helyi sapkaleírás</p>'
+        : '<p><strong>Helyi pólóleírás</strong><br>Második sor.</p><ul><li>Pamut</li></ul><p><a href="#meret">Mérettáblázat</a></p>';
       for (const money of this.querySelectorAll('shopify-money')) money.textContent = '6 000 Ft';
       for (const media of this.querySelectorAll('shopify-media')) {
         media.innerHTML = '<img src="/favicon.svg" alt="Termékfotó">';

@@ -889,7 +889,21 @@ main:focus {
   font-size: 15px;
   line-height: 1.65;
   text-transform: none;
-  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.shop-product-description :is(p, ul, ol) {
+  margin-bottom: 0.75em;
+}
+.shop-product-description ul {
+  list-style: disc outside;
+  padding-inline-start: 1.5em;
+}
+.shop-product-description ol {
+  list-style: decimal outside;
+  padding-inline-start: 1.5em;
+}
+.shop-product-description a {
+  text-decoration: underline;
 }
 .shop-product-skeleton {
   display: grid;

@@ -100,7 +100,7 @@ function productCard(handle: string, index: number) {
                 <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
                 <shopify-variant-selector></shopify-variant-selector>
                 ${addToCartButton}
-                <p class="shop-product-description"><shopify-data query="product.description"></shopify-data></p>
+                <div class="shop-product-description"><shopify-data query="product.descriptionHtml"></shopify-data></div>
               </div>
             </div>
           </dialog>
