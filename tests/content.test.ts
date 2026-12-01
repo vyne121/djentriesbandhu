@@ -23,7 +23,9 @@ describe("public content gating", () => {
     const email = band.booking.email;
     const artist = band.spotifyArtist;
     const concerts = band.bandsintown;
+    const shop = band.shopify;
     try {
+      band.shopify = null;
       band.preview = true;
       expect(pageAvailable("/shop")).toBe(true);
       band.preview = false;
@@ -38,6 +40,6 @@ describe("public content gating", () => {
       expect(pageAvailable("/zene")).toBe(false);
       expect(pageAvailable("/koncertek")).toBe(false);
       expect(pageAvailable("/")).toBe(true);
-    } finally { band.preview = original; band.releases = releases; band.booking.email = email; band.spotifyArtist = artist; band.bandsintown = concerts; }
+    } finally { band.preview = original; band.releases = releases; band.booking.email = email; band.spotifyArtist = artist; band.bandsintown = concerts; band.shopify = shop; }
   });
 });

@@ -172,8 +172,14 @@ export const band: BandContent = {
       href: "/downloads/djentries-stage-plot-2026.pdf",
     },
   ],
-  // Shopify store: https://kz01mb-tv.myshopify.com - no products selected yet.
-  shopify: null,
+  shopify: {
+    domain: "https://kz01mb-tv.myshopify.com",
+    publicAccessToken: "",
+    productHandles: ["unisex-djen-tee"],
+    country: "HU",
+    language: "HU",
+    policies: [],
+  },
   privacyText: null,
 };
 

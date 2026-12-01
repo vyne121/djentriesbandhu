@@ -3,10 +3,6 @@ import { fileURLToPath } from "node:url";
 
 // These tests check our integration wiring. Live Shopify checkout remains a launch check.
 test("Shopify opt-in, variants, sold-out state and cart use the selected product", async ({ page }) => {
-  await page.route("**/app/content.ts*", async route => {
-    const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replace("shopify: null", 'shopify: {domain: "https://djentries-test.myshopify.com", publicAccessToken: "", productHandles: ["test-shirt"], country: "HU", language: "HU", policies: []}') });
-  });
   const external: string[] = [];
   await page.route(/^https:\/\//, async route => {
     external.push(route.request().url());
@@ -24,7 +20,8 @@ test("Shopify opt-in, variants, sold-out state and cart use the selected product
   await page.getByRole("button", { name: "Shop betöltése" }).click();
   await expect(page.getByRole("heading", { name: "Teszt póló", exact: true })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("A készletet és az árakat");
-  await expect(page.locator("shopify-store")).toHaveAttribute("store-domain", "https://djentries-test.myshopify.com");
+  await expect(page.locator("shopify-store")).toHaveAttribute("store-domain", "https://kz01mb-tv.myshopify.com");
+  await expect(page.locator("shopify-context")).toHaveCount(1);
   await expect(page.locator("shopify-store")).toHaveAttribute("country", "HU");
   const sizes = page.getByRole("combobox", { name: "Méret" });
   await sizes.selectOption("XL");

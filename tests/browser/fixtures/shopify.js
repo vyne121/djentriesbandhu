@@ -5,7 +5,7 @@ class TestContext extends HTMLElement {
     queueMicrotask(() => {
       const template = this.querySelector('template');
       if (!template) return;
-      if (this.getAttribute('type') !== 'product' || this.getAttribute('handle') !== 'test-shirt') throw new Error('Unexpected product context');
+      if (this.getAttribute('type') !== 'product' || this.getAttribute('handle') !== 'unisex-djen-tee') throw new Error('Unexpected product context');
       this.append(template.content.cloneNode(true));
       this.querySelector('[shopify-loading-placeholder]')?.remove();
       this.querySelector('shopify-data[query="product.title"]').textContent = 'Teszt póló';
