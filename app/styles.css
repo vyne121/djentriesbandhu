@@ -1716,8 +1716,8 @@ shopify-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.9;
-  filter: blur(2px);
+  opacity: 0.96;
+  filter: blur(1px);
   transform: scale(1.035);
 }
 
@@ -1728,16 +1728,16 @@ shopify-media img {
   background:
     linear-gradient(
       180deg,
-      #101010c4,
+      #101010a8,
       transparent 26%,
       transparent 76%,
-      #101010d9
+      #101010b8
     ),
     radial-gradient(
       ellipse at center,
-      #101010ed 0%,
-      #101010bf 37%,
-      #10101020 86%
+      #101010a8 0%,
+      #10101075 37%,
+      #10101012 86%
     );
 }
 
