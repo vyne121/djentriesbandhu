@@ -161,11 +161,15 @@ export const band: BandContent = {
       detail: "Világos változat, átlátszó háttér · SVG",
       href: "/images/brand/djentries-wordmark.svg",
     },
-    { label: "Technikai rider", detail: "Technikai igények · PDF", href: null },
+    {
+      label: "Technikai rider",
+      detail: "Technikai igények · 2025 · PDF",
+      href: "/downloads/djentries-rider-2025.pdf",
+    },
     {
       label: "Stage plot",
-      detail: "Színpadkép és csatornakiosztás · PDF",
-      href: null,
+      detail: "Színpadkép és csatornakiosztás · 2026+ · PDF",
+      href: "/downloads/djentries-stage-plot-2026.pdf",
     },
   ],
   // Shopify store: https://kz01mb-tv.myshopify.com - no products selected yet.
