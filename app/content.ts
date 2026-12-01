@@ -138,7 +138,7 @@ export const band: BandContent = {
   ],
   spotifyArtist: "https://open.spotify.com/artist/25btqvZzKJ5fBQdg6usk9F",
   bandsintown: {
-    artist: "id_15632384",
+    artist: "ID_15632384",
     url: "https://www.bandsintown.com/a/15632384",
   },
   video: {
