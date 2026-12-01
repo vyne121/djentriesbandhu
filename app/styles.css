@@ -844,6 +844,9 @@ main:focus {
 .events-embed {
   padding: 30px 0;
 }
+.bandsintown-widget .bit-play-my-city-wrapper {
+  display: none !important;
+}
 .events-frame {
   border: 0;
   width: 100%;
