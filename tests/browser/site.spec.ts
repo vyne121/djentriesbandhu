@@ -97,11 +97,13 @@ test("campaign artwork and the band’s catalog use their supplied assets", asyn
   const expectedArt = (page.viewportSize()?.width ?? 1440) < 768 ? "ebredj-fel-mobile.webp" : "ebredj-fel.webp";
   await expect.poll(() => hero.locator(".hero-image").evaluate((image: HTMLImageElement) => image.currentSrc.split("/").pop())).toBe(expectedArt);
   await expect(page.locator(".wordmark img")).toHaveAttribute("src", "/images/brand/djentries-wordmark.svg");
-  await expect(page.locator(".intro-portrait")).toHaveAttribute("src", "/images/brand/portrait-034.webp");
+  const intro = page.getByRole("region", { name: "A zenekar" });
+  await expect(intro.locator("img")).toHaveCount(0);
+  await expect(intro.locator("video")).toHaveAttribute("poster", "/media/zenekar-montazs.webp");
+  await expect(intro.getByRole("heading", { name: "A zenekar" })).toHaveCSS("text-align", "center");
   await expect(page.locator(".release-copy h2")).toHaveText("A Szikra");
   await expect(page.locator(".record-art img")).toHaveCSS("filter", "none");
   await expect(page.locator(".record-art img")).toHaveAttribute("src", "/images/brand/a-szikra.webp");
-  await expect(page.locator(".live-photo-pair img")).toHaveCount(2);
   await expect(page.locator(".footer-mascot")).toHaveAttribute("src", /brand\/mascot.webp/);
   await page.getByRole("button", { name: "Végtelen az éj - dalszövegvideó megnyitása" }).click();
   await expect(page.getByRole("dialog")).toContainText("dalszövegvideó");

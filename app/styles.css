@@ -1,19 +1,19 @@
 @import "tailwindcss";
 @theme {
-  --color-background: #141211;
-  --color-foreground: #eee9e1;
-  --color-accent: #ed8b72;
+  --color-background: #101010;
+  --color-foreground: #f3f3f3;
+  --color-accent: #f25660;
   --font-sans: "Source Sans 3", sans-serif;
   --font-display: "Barlow Condensed", sans-serif;
 }
 
 :root {
   color-scheme: dark;
-  --accent: #ed8b72;
-  --paper: #eee9e1;
-  --muted: #bdb0a8;
-  --line: #403732;
-  --bg: #141211;
+  --accent: #f25660;
+  --paper: #f3f3f3;
+  --muted: #b8b8b8;
+  --line: #343434;
+  --bg: #101010;
   --font-display: "Barlow Condensed", sans-serif;
 }
 * {
@@ -95,7 +95,7 @@ h3 {
   font-size: 29px;
 }
 p {
-  color: #c5b9b0;
+  color: #c6c6c6;
   margin-bottom: 24px;
 }
 a,
@@ -106,10 +106,10 @@ button {
     border-color 0.18s;
 }
 a:hover {
-  color: #eee9e1;
+  color: #f3f3f3;
 }
 :focus-visible {
-  outline: 2px solid #eee9e1;
+  outline: 2px solid #f3f3f3;
   outline-offset: 5px;
 }
 main:focus {
@@ -165,7 +165,7 @@ main:focus {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
-  border-bottom: 1px solid #8c6b5c;
+  border-bottom: 1px solid #777777;
   padding-bottom: 8px;
 }
 .text-link:hover {
@@ -188,15 +188,15 @@ main:focus {
   flex-shrink: 0;
 }
 .button-primary {
-  background: #eee9e1;
-  color: #141211;
+  background: #f3f3f3;
+  color: #101010;
 }
 .button-primary:hover {
-  background: #ddd1c4;
-  color: #141211;
+  background: #d9d9d9;
+  color: #101010;
 }
 .button-outline {
-  border-color: #8b766b;
+  border-color: #767676;
   color: var(--paper);
 }
 .button-outline:hover {
@@ -221,8 +221,8 @@ main:focus {
   padding: 8px 16px;
 }
 .site-header {
-  background: #141211;
-  border-bottom: 1px solid #403732;
+  background: #101010;
+  border-bottom: 1px solid #343434;
   position: relative;
   z-index: 10;
 }
@@ -253,7 +253,7 @@ main:focus {
   font-size: 12px;
   position: relative;
   padding-block: 15px;
-  color: #c8bcb3;
+  color: #c8c8c8;
 }
 .desktop-nav a.active,
 .desktop-nav a:hover {
@@ -274,7 +274,7 @@ main:focus {
   gap: 25px;
   font-size: 12px;
   padding: 9px 0 9px 30px;
-  border-left: 1px solid #403732;
+  border-left: 1px solid #343434;
 }
 .mobile-menu {
   display: none;
@@ -291,13 +291,10 @@ main:focus {
 .skip-link:focus {
   top: 15px;
 }
-.intro {
-  border-bottom: 1px solid var(--line);
-}
 .preview-note {
   font-size: 12px;
   line-height: 1.65;
-  color: #c6b2a7;
+  color: #bebebe;
   display: flex;
   gap: 9px;
   align-items: baseline;
@@ -307,7 +304,7 @@ main:focus {
 .preview-note > span {
   width: 4px;
   height: 4px;
-  background: #c6b2a7;
+  background: #bebebe;
   display: block;
   flex-shrink: 0;
   transform: translateY(-2px);
@@ -329,7 +326,7 @@ main:focus {
   margin-bottom: 3px;
 }
 .release-section {
-  background: #1c1816;
+  background: #000;
 }
 .release-grid {
   display: grid;
@@ -420,14 +417,14 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   font-size: 10px;
-  color: #c4bfb5;
+  color: #c1c1c1;
   margin-top: 12px;
 }
 .shows-section {
   padding-top: 0;
 }
 .events-placeholder {
-  border-top: 1px solid #50423c;
+  border-top: 1px solid #474747;
   border-bottom: 1px solid var(--line);
   padding: 34px 0;
   display: flex;
@@ -438,7 +435,7 @@ main:focus {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  color: #bfaea3;
+  color: #b7b7b7;
   font-size: 9px;
   letter-spacing: 0.15em;
   min-width: 110px;
@@ -460,7 +457,7 @@ main:focus {
   color: var(--accent);
 }
 .merch-section {
-  background: #1c1816;
+  background: #181818;
 }
 .merch-preview {
   display: grid;
@@ -469,7 +466,7 @@ main:focus {
   gap: 100px;
 }
 .merch-art {
-  background: #1a1614;
+  background: #161616;
   position: relative;
 }
 .merch-art img {
@@ -482,7 +479,7 @@ main:focus {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #c6b2a7;
+  color: #bebebe;
 }
 .merch-copy h3 {
   font-size: clamp(45px, 5vw, 68px);
@@ -495,8 +492,8 @@ main:focus {
   margin-top: 12px;
 }
 .booking {
-  background: #241b18;
-  color: #eee9e1;
+  background: #151515;
+  color: #f3f3f3;
   padding: 80px 0;
 }
 .booking-grid {
@@ -515,16 +512,16 @@ main:focus {
   color: var(--paper);
 }
 .booking .kicker {
-  color: #ed8b72;
+  color: #f25660;
   margin-bottom: 25px;
 }
 .booking p {
-  color: #d2c2b9;
+  color: #d2d2d2;
   font-size: 15px;
 }
 .booking-details {
-  border-top: 1px solid #50423c;
-  border-bottom: 1px solid #50423c;
+  border-top: 1px solid #474747;
+  border-bottom: 1px solid #474747;
   padding: 32px 0;
 }
 .booking-details h3 {
@@ -532,12 +529,12 @@ main:focus {
   font-size: 34px;
 }
 .booking .preview-note {
-  color: #d2c2b9;
+  color: #d2d2d2;
   margin: 0;
   font-size: 13px;
 }
 .booking .preview-note > span {
-  background: #d2c2b9;
+  background: #d2d2d2;
 }
 .booking-email {
   display: flex;
@@ -577,7 +574,7 @@ main:focus {
   font-size: 55px;
 }
 .site-footer {
-  background: #141211;
+  background: #101010;
   padding: 52px 0 30px;
 }
 .footer-top {
@@ -616,8 +613,8 @@ main:focus {
   align-items: center;
   gap: 30px;
   padding-top: 24px;
-  border-top: 1px solid #403732;
-  color: #bdb0a8;
+  border-top: 1px solid #343434;
+  color: #b8b8b8;
   font-size: 10px;
 }
 .footer-bottom > div {
@@ -657,7 +654,7 @@ main:focus {
 }
 .list-label > span {
   margin-left: auto;
-  color: #bdb0a8;
+  color: #b8b8b8;
 }
 .epk-actions {
   display: flex;
@@ -694,7 +691,7 @@ main:focus {
   font-size: 15px;
 }
 .epk-downloads {
-  background: #1c1816;
+  background: #181818;
 }
 .downloads {
   margin-block: 36px;
@@ -705,10 +702,10 @@ main:focus {
   align-items: center;
   gap: 30px;
   padding: 26px 0;
-  border-top: 1px solid #403732;
+  border-top: 1px solid #343434;
 }
 .download-row:last-child {
-  border-bottom: 1px solid #403732;
+  border-bottom: 1px solid #343434;
 }
 .download-row h3 {
   font-size: 26px;
@@ -798,7 +795,7 @@ main:focus {
   align-items: center;
   gap: 24px;
   padding: 35px 30px;
-  background: #1c1816;
+  background: #181818;
   border: 1px solid var(--line);
 }
 .activation > div {
@@ -819,7 +816,7 @@ main:focus {
   border: 0;
   width: 100%;
   min-height: 250px;
-  background: #1a1614;
+  background: #161616;
   display: block;
 }
 .shop-products {
@@ -845,13 +842,13 @@ main:focus {
   display: block;
 }
 shopify-variant-selector::part(form) {
-  color: #eee9e1;
+  color: #f3f3f3;
 }
 shopify-variant-selector::part(label) {
-  color: #eee9e1;
+  color: #f3f3f3;
 }
 shopify-cart::part(primary-button) {
-  background: #ed8b72;
+  background: #f25660;
   border-radius: 0;
 }
 shopify-cart::part(dialog) {
@@ -881,8 +878,8 @@ shopify-media img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: #1c1816;
-  border: 1px solid #50423c;
+  background: #181818;
+  border: 1px solid #474747;
   width: min(760px, calc(100% - 36px));
   padding: 50px 40px 35px;
   max-height: 90svh;
@@ -933,7 +930,7 @@ shopify-media img {
   position: sticky;
   bottom: 0;
   z-index: 30;
-  background: #1a1614;
+  background: #161616;
   border-top: 2px solid var(--accent);
   box-shadow: 0 -4px 25px #0005;
   width: 100%;
@@ -1042,9 +1039,6 @@ shopify-media img {
   .epk-grid {
     grid-template-columns: 1fr;
     gap: 35px;
-  }
-  .intro > .kicker {
-    margin-bottom: 24px;
   }
   .lead {
     font-size: 20px;
@@ -1260,10 +1254,10 @@ shopify-media img {
 .booking p,
 .booking .kicker,
 .booking .preview-note {
-  color: #d2c2b9;
+  color: #d2d2d2;
 }
 .booking .preview-note > span {
-  background: #d2c2b9;
+  background: #d2d2d2;
 }
 .booking a:hover {
   color: var(--paper);
@@ -1277,7 +1271,7 @@ shopify-media img {
   font-size: 52px;
 }
 .video-poster {
-  background: #1a1614;
+  background: #161616;
 }
 .wordmark img {
   width: 172px;
@@ -1285,20 +1279,20 @@ shopify-media img {
 }
 .video-poster {
   aspect-ratio: 2.25;
-  background: #120f0e;
+  background: #101010;
 }
 .video-poster > img {
   object-fit: contain;
   opacity: 0.85;
 }
 .video-shade {
-  background: linear-gradient(90deg, #120f0ebb, transparent 60%);
+  background: linear-gradient(90deg, #101010bb, transparent 60%);
 }
 .merch-art {
   border: 1px solid var(--line);
 }
 .booking {
-  border-block: 1px solid #50423c;
+  border-block: 1px solid #474747;
 }
 @media (max-width: 767px) {
   .wordmark img {
@@ -1421,9 +1415,9 @@ shopify-media img {
   min-width: 0;
 }
 .contact-form {
-  border: 1px solid #8b766b;
+  border: 1px solid #767676;
   padding: 32px;
-  background: #1d1816;
+  background: #191919;
   min-width: 0;
 }
 .contact-form h3 {
@@ -1454,9 +1448,9 @@ shopify-media img {
   min-width: 0;
   margin-top: 7px;
   padding: 12px 14px;
-  border: 1px solid #8b766b;
+  border: 1px solid #767676;
   border-radius: 0;
-  background: #141211;
+  background: #101010;
   color: var(--paper);
   font: inherit;
   font-weight: 400;
@@ -1505,8 +1499,8 @@ shopify-media img {
   }
 }
 .hero {
-  --hero-page: #e2ded6;
-  --hero-ink: #151311;
+  --hero-page: #e9e9e9;
+  --hero-ink: #111111;
   background: var(--hero-page);
   color: var(--hero-ink);
 }
@@ -1525,7 +1519,7 @@ shopify-media img {
 }
 
 .hero-kicker {
-  color: #57463d;
+  color: #474747;
   font-size: 0.79rem;
   letter-spacing: 0.14em;
   margin-bottom: 26px;
@@ -1534,7 +1528,7 @@ shopify-media img {
 .hero-kicker span {
   width: 22px;
   height: 2px;
-  background: #a63d29;
+  background: #b21e30;
 }
 
 .hero h1 {
@@ -1560,21 +1554,21 @@ shopify-media img {
 }
 
 .hero .button-primary:hover {
-  background: #663123;
+  background: #8c1725;
 }
 
 .hero .button-outline {
   color: var(--hero-ink);
-  border-color: #796c63;
+  border-color: #767676;
 }
 
 .hero .button-outline:hover {
   border-color: var(--hero-ink);
-  background: #15131112;
+  background: #11111112;
 }
 
 .hero :focus-visible {
-  outline-color: #9c3d28;
+  outline-color: #a51a2b;
 }
 
 .hero-media,
@@ -1671,46 +1665,95 @@ shopify-media img {
 }
 
 .intro {
-  --photo-gap: 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 1px solid var(--line);
+  background: #101010;
 }
 
-.intro-grid,
-.live-photo-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--photo-gap);
+.band-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
 }
 
-.intro-grid {
-  align-items: center;
-}
-
-.intro-grid > div {
-  padding-inline-start: clamp(8px, 3vw, 48px);
-}
-
-.intro-grid .lead {
-  font-size: 1.15rem;
-}
-
-.intro-portrait,
-.live-photo-pair img {
+.band-backdrop video {
+  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
+  height: 100%;
   object-fit: cover;
+  opacity: 0.9;
+  filter: blur(2px);
+  transform: scale(1.035);
 }
 
-.live-photo-pair {
-  margin-top: var(--photo-gap);
+.band-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #101010c4,
+      transparent 26%,
+      transparent 76%,
+      #101010d9
+    ),
+    radial-gradient(
+      ellipse at center,
+      #101010ed 0%,
+      #101010bf 37%,
+      #10101020 86%
+    );
 }
 
-.live-photo-pair img {
-  object-position: center 32%;
+.band-backdrop-controls {
+  position: relative;
+  z-index: 1;
+}
+
+.band-backdrop-toggle {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  background: #101010e6;
+}
+
+.band-backdrop-toggle:hover {
+  background: #272727;
+}
+
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(29rem, 49vw, 43rem);
+  text-align: center;
+}
+
+.intro-copy .kicker {
+  justify-content: center;
+}
+
+.intro-copy .lead {
+  max-width: 53ch;
+  font-size: clamp(1.05rem, 1.65vw, 1.25rem);
+  color: var(--paper);
+}
+
+.intro-copy .text-link {
+  border-color: var(--muted);
+}
+
+.intro-copy .text-link:hover {
+  border-color: var(--accent);
 }
 
 .video-section {
-  background: #1c1816;
+  background: #181818;
 }
 
 .page-heading h1 {
@@ -1736,7 +1779,6 @@ shopify-media img {
   }
 
   .hero-grid,
-  .intro-grid,
   .release-section .release-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1769,19 +1811,6 @@ shopify-media img {
   .release-section .section {
     padding-block: 48px;
   }
-
-  .intro-grid {
-    gap: 24px;
-  }
-
-  .intro-grid > div {
-    padding-inline-start: 0;
-  }
-
-  .live-photo-pair {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 28px;
-  }
 }
 
 .section.pt-0 {
@@ -1791,5 +1820,6 @@ shopify-media img {
 .epk-portrait {
   width: 100%;
   height: auto;
+  filter: grayscale(1);
   margin-top: 24px;
 }

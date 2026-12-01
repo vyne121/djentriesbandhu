@@ -180,20 +180,6 @@ export const brandAssets = {
     video: "/media/ebredj-fel-preview.mp4",
     videoPoster: "/images/brand/ebredj-fel-preview.webp",
   },
-  bandPhotos: [
-    {
-      src: "/images/brand/live-494.webp",
-      alt: "A Djentries gitárosa koncert közben",
-      width: 1200,
-      height: 801,
-    },
-    {
-      src: "/images/brand/live-drums.webp",
-      alt: "A Djentries dobosa a színpadon",
-      width: 1100,
-      height: 1400,
-    },
-  ],
 };
 
 export const navigation = [

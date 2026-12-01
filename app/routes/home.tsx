@@ -16,6 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../components/ui/dialog";
+import { BandBackdrop } from "../components/band-backdrop";
 import { Events } from "../components/events";
 import { pageMeta } from "../lib/meta";
 
@@ -124,40 +125,19 @@ export default function Home() {
         </section>
       )}
 
-      <section className="wrap section intro" id="felfedezes">
-        <div className="intro-grid">
-          <img
-            className="intro-portrait"
-            src={band.portrait}
-            alt="A Djentries négy tagja"
-            width="800"
-            height="534"
-            loading="lazy"
-          />
-          <div>
-            <p className="kicker">
-              {band.homeBase} · {band.genre}
-            </p>
-            <h2>A zenekar</h2>
-            {band.shortBio && <p className="lead">{band.shortBio}</p>}
-            {pageAvailable("/epk") && (
-              <Link className="text-link" to="/epk">
-                Sajtóanyag és zenekari infók
-              </Link>
-            )}
-          </div>
-        </div>
-        <div className="live-photo-pair">
-          {brandAssets.bandPhotos.map((photo) => (
-            <img
-              key={photo.src}
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-            />
-          ))}
+      <section className="intro" id="felfedezes" aria-labelledby="band-heading">
+        <BandBackdrop />
+        <div className="wrap section intro-copy">
+          <p className="kicker">
+            {band.homeBase} · {band.genre}
+          </p>
+          <h2 id="band-heading">A zenekar</h2>
+          {band.shortBio && <p className="lead">{band.shortBio}</p>}
+          {pageAvailable("/epk") && (
+            <Link className="text-link" to="/epk">
+              Sajtóanyag és zenekari infók
+            </Link>
+          )}
         </div>
       </section>
 
