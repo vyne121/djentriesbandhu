@@ -1717,7 +1717,7 @@ shopify-media img {
   height: 100%;
   object-fit: cover;
   opacity: 0.96;
-  filter: blur(1px);
+  filter: blur(2px);
   transform: scale(1.035);
 }
 
