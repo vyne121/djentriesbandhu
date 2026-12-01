@@ -10,10 +10,10 @@ describe("external integration boundaries", () => {
   it("rejects unsafe social links and invalid Shopify configuration", () => {
     expect(safeExternalUrl("https://example.com")).toBe(true);
     expect(safeExternalUrl("javascript:alert(1)")).toBe(false);
-    const shop = { domain: "https://djentries.myshopify.com", publicAccessToken: "public-test", productHandles: ["band-shirt"], country: "HU", language: "HU", policies: [] };
+    const shop = { domain: "https://djentries.myshopify.com", publicAccessToken: "public-test", country: "HU", language: "HU", policies: [] };
     expect(validShop(shop)).toBe(true);
     expect(validShop({ ...shop, domain: "https://example.com" })).toBe(false);
-    expect(validShop({ ...shop, productHandles: ['shirt\" onclick=\"alert(1)'] })).toBe(false);
+    expect(validShop({ ...shop, domain: "https://djentries.myshopify.com.evil.example" })).toBe(false);
   });
 });
 describe("public content gating", () => {

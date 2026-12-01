@@ -5,29 +5,102 @@ import { safeExternalUrl } from "../lib/utils";
 
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 type CartElement = HTMLElement & { addLine: (event: Event) => CartElement; showModal: () => void };
-export function validShop(config: ShopifyConfig) { return /^https:\/\/[a-z0-9][a-z0-9-]*\.myshopify\.com\/?$/.test(config.domain) && config.productHandles.length > 0 && config.productHandles.every(h => /^[a-z0-9][a-z0-9-]*$/.test(h)); }
+export function validShop(config: ShopifyConfig) { return /^https:\/\/[a-z0-9][a-z0-9-]*\.myshopify\.com\/?$/.test(config.domain); }
+
+const catalogQuery = `
+  query ShopCatalog($after: String, $country: CountryCode!, $language: LanguageCode!)
+  @inContext(country: $country, language: $language) {
+    products(first: 100, after: $after) {
+      nodes { handle }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+type CatalogPage = {
+  nodes: { handle: string }[];
+  pageInfo: { hasNextPage: boolean; endCursor: string | null };
+};
+
+async function loadProductHandles(config: ShopifyConfig, signal: AbortSignal) {
+  const handles = new Set<string>();
+  const endpoint = new URL("/api/2026-10/graphql.json", config.domain);
+  const headers = new Headers({ "Content-Type": "application/json" });
+  if (config.publicAccessToken) {
+    headers.set("X-Shopify-Storefront-Access-Token", config.publicAccessToken);
+  }
+
+  let after: string | null = null;
+  do {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        query: catalogQuery,
+        variables: { after, country: config.country, language: config.language },
+      }),
+      signal,
+    });
+    if (!response.ok) throw new Error("Shopify catalog request failed");
+    const result: { data?: { products: CatalogPage }; errors?: unknown[] } = await response.json();
+    if (result.errors?.length || !result.data?.products) {
+      throw new Error("Shopify catalog response is missing product data");
+    }
+    const { nodes, pageInfo } = result.data.products;
+    for (const { handle } of nodes) handles.add(handle);
+    if (!pageInfo.hasNextPage) break;
+    if (!pageInfo.endCursor || pageInfo.endCursor === after) {
+      throw new Error("Shopify catalog did not advance to the next page");
+    }
+    after = pageInfo.endCursor;
+  } while (after);
+
+  return [...handles];
+}
 
 function Store({ config }: { config: ShopifyConfig }) {
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState("loading");
   useEffect(() => {
     const el = host.current!;
-    let disposed = false;
-    let timeout: ReturnType<typeof setTimeout>;
-    let script: HTMLScriptElement | null = null;
     if (!validShop(config)) { setState("error"); return; }
-    const render = () => {
-      if (disposed) return;
-      el.innerHTML = `<shopify-store store-domain="${escape(config.domain)}" public-access-token="${escape(config.publicAccessToken)}" country="${escape(config.country)}" language="${escape(config.language)}"></shopify-store><button class="button button-outline" data-cart-open>Kosár megnyitása</button><div class="shop-products">${config.productHandles.map(handle => `<shopify-context type="product" handle="${escape(handle)}"><template><article class="shop-product"><shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media><h2><shopify-data query="product.title"></shopify-data></h2><p><shopify-data query="product.description"></shopify-data></p><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money><shopify-variant-selector></shopify-variant-selector><button class="button button-primary" data-cart-add shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"><span shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">Kosárba</span><span shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Elfogyott</span></button></article></template><p shopify-loading-placeholder>Termék betöltése…</p></shopify-context>`).join("")}</div><shopify-cart id="djentries-cart"><span slot="header">Kosár</span><span slot="checkout-button">Tovább a fizetéshez</span><span slot="empty">A kosarad még üres.</span></shopify-cart>`;
-      timeout = setTimeout(() => setState("error"), 20000);
-    };
+    const controller = new AbortController();
+    let script: HTMLScriptElement | null = null;
+    let productCount = 0;
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setState("error");
+    }, 20000);
+
+    function fail() {
+      if (controller.signal.aborted) return;
+      clearTimeout(timeout);
+      setState("error");
+    }
+
+    async function render() {
+      if (controller.signal.aborted) return;
+      try {
+        const handles = await loadProductHandles(config, controller.signal);
+        if (controller.signal.aborted) return;
+        productCount = handles.length;
+        if (!productCount) {
+          clearTimeout(timeout);
+          setState("empty");
+          return;
+        }
+        el.innerHTML = `<shopify-store store-domain="${escape(config.domain)}" public-access-token="${escape(config.publicAccessToken)}" country="${escape(config.country)}" language="${escape(config.language)}"></shopify-store><button class="button button-outline" data-cart-open>Kosár megnyitása</button><div class="shop-products">${handles.map(handle => `<shopify-context type="product" handle="${escape(handle)}"><template><article class="shop-product"><shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media><h2><shopify-data query="product.title"></shopify-data></h2><p><shopify-data query="product.description"></shopify-data></p><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money><shopify-variant-selector></shopify-variant-selector><button class="button button-primary" data-cart-add shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale"><span shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">Kosárba</span><span shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Elfogyott</span></button></article></template><p shopify-loading-placeholder>Termék betöltése…</p></shopify-context>`).join("")}</div><shopify-cart id="djentries-cart"><span slot="header">Kosár</span><span slot="checkout-button">Tovább a fizetéshez</span><span slot="empty">A kosarad még üres.</span></shopify-cart>`;
+      } catch {
+        fail();
+      }
+    }
     function dataLoaded(event: Event) {
       const { errors } = (event as CustomEvent).detail ?? {};
-      if (errors) { setState("error"); clearTimeout(timeout); }
+      if (errors) fail();
     }
     function rendered() {
       const products = el.querySelectorAll(".shop-product");
-      if (products.length === config.productHandles.length && products.length) { setState("ready"); clearTimeout(timeout); }
+      if (productCount && products.length === productCount) { setState("ready"); clearTimeout(timeout); }
     }
     function click(event: Event) {
       const target = event.target as Element;
@@ -48,12 +121,12 @@ function Store({ config }: { config: ShopifyConfig }) {
       script = document.createElement("script");
       script.src = "https://cdn.shopify.com/storefront/web-components.js";
       script.onload = render;
-      script.onerror = () => setState("error");
+      script.onerror = fail;
       document.head.appendChild(script);
     }
-    return () => { disposed = true; clearTimeout(timeout); script?.remove(); observer.disconnect(); el.removeEventListener("shopify-render", rendered); el.removeEventListener("data-loaded", dataLoaded, true); el.removeEventListener("click", click); el.replaceChildren(); };
+    return () => { controller.abort(); clearTimeout(timeout); script?.remove(); observer.disconnect(); el.removeEventListener("shopify-render", rendered); el.removeEventListener("data-loaded", dataLoaded, true); el.removeEventListener("click", click); el.replaceChildren(); };
   }, [config]);
-  return <><p className="small muted" role="status">{state === "loading" ? "Kínálat betöltése…" : state === "error" ? "A kínálat egy része nem érhető el. Próbáld újra később, vagy nyisd meg a Shopify-áruházat." : "A készletet és az árakat a Shopify szolgáltatja."}</p><div ref={host} />{state === "error" && validShop(config) && <a className="text-link" href={config.domain} target="_blank" rel="noopener noreferrer">Shopify-áruház megnyitása ↗</a>}<p className="small muted mt-6">A fizetés a Shopify biztonságos pénztárában történik.</p><div className="social-links">{config.policies.filter(p => safeExternalUrl(p.url)).map(p => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.label} ↗</a>)}</div></>;
+  return <><p className="small muted" role="status">{state === "loading" ? "Kínálat betöltése…" : state === "error" ? "A kínálat egy része nem érhető el. Próbáld újra később, vagy nyisd meg a Shopify-áruházat." : state === "empty" ? "Jelenleg nincs termék a webshopban." : "A készletet és az árakat a Shopify szolgáltatja."}</p><div ref={host} />{state === "error" && validShop(config) && <a className="text-link" href={config.domain} target="_blank" rel="noopener noreferrer">Shopify-áruház megnyitása ↗</a>}<p className="small muted mt-6">A fizetés a Shopify biztonságos pénztárában történik.</p><div className="social-links">{config.policies.filter(p => safeExternalUrl(p.url)).map(p => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.label} ↗</a>)}</div></>;
 }
 export function Shopify() {
   if (!band.shopify) return <div className="shop-pending"><ShoppingBag size={23} /><div><h3>A webshop hamarosan megnyílik!</h3><p>A termékek a Shopify-áruház csatlakoztatása után lesznek rendelhetők.</p></div></div>;

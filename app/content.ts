@@ -11,7 +11,6 @@ export type Download = { label: string; detail: string; href: string | null };
 export type ShopifyConfig = {
   domain: string;
   publicAccessToken: string;
-  productHandles: string[];
   country: string;
   language: string;
   policies: { label: string; url: string }[];
@@ -175,7 +174,6 @@ export const band: BandContent = {
   shopify: {
     domain: "https://kz01mb-tv.myshopify.com",
     publicAccessToken: "",
-    productHandles: ["unisex-djen-tee", "trucker-cap"],
     country: "HU",
     language: "HU",
     policies: [],
