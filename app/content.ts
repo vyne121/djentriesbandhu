@@ -52,7 +52,7 @@ export const band: BandContent = {
   name: "Djentries",
   genre: "Modern metalcore ∙ rock",
   preview: true,
-  siteUrl: "https://djentries.azureflint1.chatgpt.site",
+  siteUrl: "https://djentriesband.hu",
   portrait: "/images/brand/portrait-034.webp",
   homeBase: "Budapest",
   shortBio:
