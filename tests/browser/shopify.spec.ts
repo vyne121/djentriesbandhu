@@ -42,6 +42,18 @@ test("Shopify loads on the shop page and the cart uses the selected variant", as
     await expect(card).toHaveCSS("background-color", "rgb(35, 35, 35)");
     await expect(card).toHaveCSS("border-top-width", "1px");
     await expect(card.getByRole("button", { name: "Kosárba", exact: true })).toBeVisible();
+    const row = card.locator(".shop-product-button-row").first();
+    await expect(row.locator('svg[aria-hidden="true"]')).toHaveCount(2);
+    const layout = await row.evaluate(element => {
+      const [cart, details] = element.querySelectorAll("button");
+      return {
+        sideBySide: cart.offsetTop === details.offsetTop && cart.offsetLeft < details.offsetLeft,
+        width: element.getBoundingClientRect().width,
+        available: element.parentElement!.getBoundingClientRect().width,
+      };
+    });
+    expect(layout.sideBySide).toBe(true);
+    expect(layout.width).toBeLessThanOrEqual(layout.available / 2 + 0.5);
   }
   await expect(cap.getByText("Helyi sapkaleírás")).toBeHidden();
   await page.getByRole("button", { name: "Kosár megnyitása", exact: true }).click();

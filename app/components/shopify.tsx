@@ -58,9 +58,13 @@ async function loadProductHandles(config: ShopifyConfig, signal: AbortSignal) {
   return [...handles];
 }
 
+const cartIcon = `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z"/><path d="M3 7h18m-5 4a4 4 0 0 1-8 0"/></svg>`;
+const detailsIcon = `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg>`;
+
 const addToCartButton = `
   <button type="button" class="button button-primary" data-cart-add
     shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">
+    ${cartIcon}
     <span shopify-attr--hidden="!product.selectedOrFirstAvailableVariant.availableForSale">Kosárba</span>
     <span shopify-attr--hidden="product.selectedOrFirstAvailableVariant.availableForSale">Elfogyott</span>
   </button>
@@ -168,9 +172,14 @@ function productCard(handle: string, index: number) {
           <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
           <div class="shop-product-actions">
             ${variantControls}
-            ${addToCartButton}
-            <button type="button" class="button button-outline" data-details-open
-              aria-haspopup="dialog" aria-controls="${detailsId}">Részletek</button>
+            <div class="shop-product-button-row">
+              ${addToCartButton}
+              <button type="button" class="button button-outline" data-details-open
+                aria-haspopup="dialog" aria-controls="${detailsId}">
+                ${detailsIcon}
+                <span>Részletek</span>
+              </button>
+            </div>
           </div>
           <dialog id="${detailsId}" class="shop-product-details" aria-labelledby="${detailsId}-title">
             <form method="dialog" class="shop-details-close">
@@ -185,7 +194,9 @@ function productCard(handle: string, index: number) {
                 <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
                 <div class="shop-product-actions">
                   ${variantControls}
-                  ${addToCartButton}
+                  <div class="shop-product-button-row shop-product-button-row-single">
+                    ${addToCartButton}
+                  </div>
                 </div>
                 <div class="shop-product-description">
                   <shopify-data query="product.descriptionHtml"></shopify-data>
