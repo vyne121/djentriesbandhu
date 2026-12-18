@@ -797,8 +797,15 @@ main:focus {
   gap: 28px;
   margin-block: 36px;
 }
+.shop-product,
+.shop-product-skeleton {
+  padding: clamp(16px, 2.2vw, 26px);
+  border: 1px solid #525252;
+  background: #232323;
+}
 .shop-product {
   height: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -806,6 +813,7 @@ main:focus {
 .shop-product-image {
   aspect-ratio: 1;
   background: #161616;
+  border: 1px solid var(--line);
 }
 .shop-product-image shopify-media {
   display: block;
@@ -842,48 +850,19 @@ main:focus {
   white-space: nowrap;
 }
 .shop-product-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  gap: 12px;
   margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #525252;
+}
+.shop-product-actions .button {
+  width: 100%;
+  justify-content: center;
 }
 .shop-product button:disabled {
   cursor: not-allowed;
   opacity: .6;
-}
-.shop-product-details {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: min(900px, calc(100% - 32px));
-  max-width: none;
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-  overscroll-behavior: contain;
-  border: 1px solid var(--line);
-  padding: clamp(16px, 3vw, 32px);
-  color: var(--paper);
-  background: #161616;
-}
-.shop-product-details::backdrop {
-  background: #000c;
-}
-.shop-details-close {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 16px;
-}
-.shop-details-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 24px;
-}
-.shop-details-copy > * + * {
-  margin-top: 16px;
-}
-.shop-details-copy shopify-variant-selector {
-  display: block;
 }
 .shop-product-description {
   font-size: 15px;
@@ -1262,9 +1241,6 @@ shopify-cart::part(dialog) {
   }
   .activation > .button {
     width: 100%;
-  }
-  .shop-details-layout {
-    grid-template-columns: 1fr;
   }
   .shop-pending {
     align-items: flex-start;

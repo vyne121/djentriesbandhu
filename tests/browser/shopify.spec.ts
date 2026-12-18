@@ -38,43 +38,37 @@ test("Shopify loads on the shop page and the cart uses the selected variant", as
   await expect(page.locator("shopify-store")).toHaveAttribute("country", "HU");
   await expect(tee.getByRole("img", { name: "Termékfotó" })).toBeVisible();
   await expect(cap.getByRole("img", { name: "Termékfotó" })).toBeVisible();
-  await expect(tee.getByText("Helyi pólóleírás")).toBeHidden();
-  await cap.getByRole("button", { name: "Részletek" }).click();
-  const capDetails = page.getByRole("dialog", { name: "Teszt sapka" });
-  await expect(capDetails.getByText("Helyi sapkaleírás")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(capDetails).toBeHidden();
-  await expect(cap.getByRole("button", { name: "Részletek" })).toBeFocused();
+  for (const card of [tee, cap]) {
+    await expect(card).toHaveCSS("background-color", "rgb(35, 35, 35)");
+    await expect(card).toHaveCSS("border-top-width", "1px");
+    await expect(card.getByRole("button", { name: "Kosárba", exact: true })).toBeVisible();
+  }
+  await expect(cap.getByText("Helyi sapkaleírás")).toBeVisible();
   await page.getByRole("button", { name: "Kosár megnyitása", exact: true }).click();
   const cart = page.getByRole("dialog", { name: "Kosár", exact: true });
   await expect(page.locator("shopify-cart").getByText("A kosarad még üres.", { exact: true })).toBeVisible();
   await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
-  await tee.getByRole("button", { name: "Részletek" }).click();
-  const teeDetails = page.getByRole("dialog", { name: "Teszt póló" });
-  const description = teeDetails.locator(".shop-product-description");
+  const description = tee.locator(".shop-product-description");
   await expect(description.locator("p > strong")).toHaveText("Helyi pólóleírás");
   await expect(description.locator("p > br")).toHaveCount(1);
   await expect(description.getByRole("listitem")).toHaveText("Pamut");
   await expect(description.getByRole("list")).toHaveCSS("list-style-type", "disc");
   await expect(description.getByRole("link", { name: "Mérettáblázat" })).toHaveAttribute("href", "#meret");
-  const sizes = teeDetails.getByRole("combobox", { name: "Méret" });
+  const sizes = tee.getByRole("combobox", { name: "Méret" });
   await sizes.selectOption("XL");
-  await expect(teeDetails.getByRole("button", { name: "Elfogyott", exact: true })).toBeDisabled();
+  await expect(tee.getByRole("button", { name: "Elfogyott", exact: true })).toBeDisabled();
   for (const size of ["L", "M"]) {
     await sizes.selectOption(size);
-    await teeDetails.getByRole("button", { name: "Kosárba", exact: true }).click();
+    await tee.getByRole("button", { name: "Kosárba", exact: true }).click();
     await expect(cart).toBeVisible();
     await expect(cart.getByRole("spinbutton", { name: `${size} mennyiség`, exact: true })).toHaveValue("1");
     await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
   }
-  await teeDetails.getByRole("button", { name: "Bezárás", exact: true }).click();
   await page.getByRole("button", { name: "Kosár megnyitása", exact: true }).click();
   await cart.getByRole("spinbutton", { name: "L mennyiség", exact: true }).fill("2");
   await cart.getByRole("spinbutton", { name: "L mennyiség", exact: true }).press("Tab");
   await cart.getByRole("button", { name: "Bezárás", exact: true }).click();
-  await tee.getByRole("button", { name: "Részletek" }).click();
   await sizes.selectOption("L");
-  await teeDetails.getByRole("button", { name: "Bezárás", exact: true }).click();
   await expect(tee.locator(".shop-product-variant")).toHaveText("L");
   await tee.getByRole("button", { name: "Kosárba", exact: true }).click();
   await expect(cart.getByRole("spinbutton", { name: "L mennyiség", exact: true })).toHaveValue("3");

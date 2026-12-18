@@ -66,9 +66,7 @@ const addToCartButton = `
   </button>
 `;
 
-function productCard(handle: string, index: number) {
-  const titleId = `shop-product-title-${index}`;
-  const dialogId = `shop-product-details-${index}`;
+function productCard(handle: string) {
   return `
     <shopify-context type="product" handle="${escape(handle)}">
       <template>
@@ -82,28 +80,13 @@ function productCard(handle: string, index: number) {
             <shopify-data class="shop-product-variant" query="product.selectedOrFirstAvailableVariant.title"
               shopify-attr--data-variant-title="product.selectedOrFirstAvailableVariant.title"></shopify-data>
           </div>
-          <div class="shop-product-actions">
-            ${addToCartButton}
-            <button type="button" class="button button-outline" data-details-open
-              aria-haspopup="dialog" aria-controls="${dialogId}">Részletek</button>
+          <div class="shop-product-description">
+            <shopify-data query="product.descriptionHtml"></shopify-data>
           </div>
-          <dialog id="${dialogId}" class="shop-product-details" aria-labelledby="${titleId}">
-            <form method="dialog" class="shop-details-close">
-              <button type="submit" class="button button-outline">Bezárás</button>
-            </form>
-            <div class="shop-details-layout">
-              <div class="shop-product-image">
-                <shopify-media query="product.selectedOrFirstAvailableVariant.image" width="800" height="800"></shopify-media>
-              </div>
-              <div class="shop-details-copy">
-                <h2 id="${titleId}"><shopify-data query="product.title"></shopify-data></h2>
-                <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
-                <shopify-variant-selector></shopify-variant-selector>
-                ${addToCartButton}
-                <div class="shop-product-description"><shopify-data query="product.descriptionHtml"></shopify-data></div>
-              </div>
-            </div>
-          </dialog>
+          <div class="shop-product-actions">
+            <shopify-variant-selector></shopify-variant-selector>
+            ${addToCartButton}
+          </div>
         </article>
       </template>
       <div class="shop-product-skeleton" shopify-loading-placeholder aria-hidden="true">
@@ -173,10 +156,6 @@ function Store({ config }: { config: ShopifyConfig }) {
     }
     function click(event: Event) {
       const target = event.target as Element;
-      if (target.closest("[data-details-open]")) {
-        target.closest(".shop-product")?.querySelector("dialog")?.showModal();
-        return;
-      }
       const cart = el.querySelector<CartElement>("shopify-cart");
       if (!cart) return;
       try {
