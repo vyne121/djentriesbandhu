@@ -27,15 +27,15 @@ class TestContext extends HTMLElement {
         if (isCap) continue;
         root.innerHTML = `
           <span part="label">Size</span>
-          <select aria-label="Size" name="size">
-            <option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+          <select aria-label="Size" name="option-Size">
+            <option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="S">S</option>
           </select>
           <span part="label">Color: <span part="color-swatch-label">White</span></span>
           <select aria-label="Color" name="color">
             <option value="White">White</option><option value="Sand">Sand</option>
           </select>`;
         root.addEventListener("change", event => {
-          if (event.target.name === "size") this.selected = event.target.value;
+          if (event.target.name === "option-Size") this.selected = event.target.value;
           if (event.target.name === "color") this.color = event.target.value;
           this.update();
         });
@@ -48,7 +48,7 @@ class TestContext extends HTMLElement {
   update() {
     const available = this.selected !== 'XL';
     for (const selector of this.querySelectorAll("shopify-variant-selector")) {
-      const size = selector.shadowRoot.querySelector('[name="size"]');
+      const size = selector.shadowRoot.querySelector('[name="option-Size"]');
       const color = selector.shadowRoot.querySelector('[name="color"]');
       if (size) size.value = this.selected;
       if (color) {

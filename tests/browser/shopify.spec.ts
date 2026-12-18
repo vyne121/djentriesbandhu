@@ -52,12 +52,14 @@ test("Shopify loads on the shop page and the cart uses the selected variant", as
   const sizes = tee.getByRole("combobox", { name: "Méret" });
   const colors = tee.getByRole("combobox", { name: "Szín" });
   await expect(colors.getByRole("option", { name: "Fehér" })).toHaveAttribute("value", "White");
+  await expect(sizes.getByRole("option").first()).toHaveText("S");
   await sizes.selectOption("L");
   await colors.selectOption("Sand");
   await tee.getByRole("button", { name: "Részletek" }).click();
   const details = page.getByRole("dialog", { name: "Teszt póló" });
   const detailSizes = details.getByRole("combobox", { name: "Méret" });
   const detailColors = details.getByRole("combobox", { name: "Szín" });
+  await expect(detailSizes.getByRole("option").first()).toHaveText("S");
   await expect(detailSizes).toHaveValue("L");
   await expect(detailColors).toHaveValue("Sand");
   await detailColors.selectOption("White");

@@ -97,6 +97,16 @@ function translateOption(text: string) {
 }
 
 function localizeVariantSelector(root: ShadowRoot) {
+  const smallSize = root.querySelector(
+    'select:is([name="option-Size" i], [name="option-Méret" i]) option[value="S"], ' +
+    'input[type="radio"]:is([name="option-Size" i], [name="option-Méret" i])[value="S"]',
+  );
+  const smallChoice = smallSize instanceof HTMLInputElement ? smallSize.parentElement : smallSize;
+  const choices = smallChoice?.parentElement;
+  if (smallChoice && choices && choices.firstElementChild !== smallChoice) {
+    choices.prepend(smallChoice);
+  }
+
   // Shopify exposes styling parts but uses catalog text for the labels.
   for (const element of root.querySelectorAll('[part~="label"], [part~="radio"], [part~="color-swatch-label"], option')) {
     for (const node of element.childNodes) {
