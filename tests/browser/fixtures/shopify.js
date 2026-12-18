@@ -26,10 +26,15 @@ class TestContext extends HTMLElement {
         const root = selector.attachShadow({ mode: "open" });
         if (isCap) continue;
         root.innerHTML = `
-          <span part="label">Size</span>
-          <select aria-label="Size" name="option-Size">
-            <option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="S">S</option>
-          </select>
+          <div>
+            <span part="label">Size</span>
+            <div role="radiogroup" aria-label="Size">
+              ${["M", "L", "XL", "S"].map(size => `
+                <input type="radio" name="option-Size" id="size-${size}" value="${size}">
+                <label for="size-${size}" part="radio ${size === "XL" ? "radio-disabled" : ""}">${size}</label>
+              `).join("")}
+            </div>
+          </div>
           <span part="label">Color: <span part="color-swatch-label">White</span></span>
           <select aria-label="Color" name="color">
             <option value="White">White</option><option value="Sand">Sand</option>
@@ -48,9 +53,11 @@ class TestContext extends HTMLElement {
   update() {
     const available = this.selected !== 'XL';
     for (const selector of this.querySelectorAll("shopify-variant-selector")) {
-      const size = selector.shadowRoot.querySelector('[name="option-Size"]');
       const color = selector.shadowRoot.querySelector('[name="color"]');
-      if (size) size.value = this.selected;
+      for (const size of selector.shadowRoot.querySelectorAll('[name="option-Size"]')) {
+        size.toggleAttribute("checked", size.value === this.selected);
+        size.checked = size.value === this.selected;
+      }
       if (color) {
         color.value = this.color;
         selector.shadowRoot.querySelector('[part="color-swatch-label"]').textContent = this.color;

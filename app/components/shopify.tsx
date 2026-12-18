@@ -96,16 +96,41 @@ function translateOption(text: string) {
   });
 }
 
-function localizeVariantSelector(root: ShadowRoot) {
-  const smallSize = root.querySelector(
-    'select:is([name="option-Size" i], [name="option-Méret" i]) option[value="S"], ' +
-    'input[type="radio"]:is([name="option-Size" i], [name="option-Méret" i])[value="S"]',
-  );
-  const smallChoice = smallSize instanceof HTMLInputElement ? smallSize.parentElement : smallSize;
-  const choices = smallChoice?.parentElement;
-  if (smallChoice && choices && choices.firstElementChild !== smallChoice) {
-    choices.prepend(smallChoice);
+const sizeOption = ':is([name="option-Size" i], [name="option-Méret" i])';
+const sizeRadio = `input[type="radio"]${sizeOption}`;
+
+function updateSizeDropdown(root: ShadowRoot) {
+  const dropdown = root.host.parentElement?.querySelector<HTMLSelectElement>("[data-size-dropdown]");
+  const radios = Array.from(root.querySelectorAll<HTMLInputElement>(sizeRadio));
+  const label = dropdown?.closest("label");
+  if (!dropdown || !label) return;
+  label.hidden = !radios.length;
+  if (!radios.length) return;
+
+  // Keep Shopify’s radios as the source of truth for variant selection.
+  const group = radios[0].closest<HTMLElement>('[role="radiogroup"]')?.parentElement;
+  if (group && group.style.display !== "none") group.style.display = "none";
+
+  const small = radios.findIndex(radio => radio.value === "S");
+  if (small > 0) radios.unshift(...radios.splice(small, 1));
+  const options = radios.map(radio => {
+    const unavailable = radio.labels?.[0]?.getAttribute("part")?.split(" ").includes("radio-disabled");
+    return { value: radio.value, text: unavailable ? `${radio.value} (Nem elérhető)` : radio.value };
+  });
+  if (options.length !== dropdown.length || options.some(
+    ({ value, text }, index) => dropdown.options[index].value !== value || dropdown.options[index].text !== text,
+  )) {
+    dropdown.replaceChildren(...options.map(({ value, text }) => new Option(text, value)));
   }
+  dropdown.value = radios.find(radio => radio.checked)?.value ?? "";
+}
+
+function localizeVariantSelector(root: ShadowRoot) {
+  const small = root.querySelector(`select${sizeOption} option[value="S"]`);
+  if (small?.parentElement && small.parentElement.firstElementChild !== small) {
+    small.parentElement.prepend(small);
+  }
+  updateSizeDropdown(root);
 
   // Shopify exposes styling parts but uses catalog text for the labels.
   for (const element of root.querySelectorAll('[part~="label"], [part~="radio"], [part~="color-swatch-label"], option')) {
@@ -122,6 +147,14 @@ function localizeVariantSelector(root: ShadowRoot) {
   }
 }
 
+const variantControls = `
+  <shopify-variant-selector></shopify-variant-selector>
+  <label class="shop-size-field" hidden>
+    <span>Méret</span>
+    <select data-size-dropdown></select>
+  </label>
+`;
+
 function productCard(handle: string, index: number) {
   const detailsId = `shop-product-details-${index}`;
   return `
@@ -134,7 +167,7 @@ function productCard(handle: string, index: number) {
           <h2><shopify-data query="product.title"></shopify-data></h2>
           <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
           <div class="shop-product-actions">
-            <shopify-variant-selector></shopify-variant-selector>
+            ${variantControls}
             ${addToCartButton}
             <button type="button" class="button button-outline" data-details-open
               aria-haspopup="dialog" aria-controls="${detailsId}">Részletek</button>
@@ -151,7 +184,7 @@ function productCard(handle: string, index: number) {
                 <h2 id="${detailsId}-title"><shopify-data query="product.title"></shopify-data></h2>
                 <shopify-money class="shop-product-price" query="product.selectedOrFirstAvailableVariant.price"></shopify-money>
                 <div class="shop-product-actions">
-                  <shopify-variant-selector></shopify-variant-selector>
+                  ${variantControls}
                   ${addToCartButton}
                 </div>
                 <div class="shop-product-description">
@@ -238,11 +271,19 @@ function Store({ config }: { config: ShopifyConfig }) {
         localizeVariantSelector(root);
         optionObserver.observe(root, {
           subtree: true, childList: true, characterData: true,
-          attributes: true, attributeFilter: ["aria-label"],
+          attributes: true, attributeFilter: ["aria-label", "checked", "part", "style"],
         });
       }
       const products = el.querySelectorAll(".shop-product");
       if (productCount && products.length === productCount) { setState("ready"); clearTimeout(timeout); }
+    }
+    function changeSize(event: Event) {
+      const dropdown = event.target;
+      if (!(dropdown instanceof HTMLSelectElement) || !dropdown.hasAttribute("data-size-dropdown")) return;
+      const root = dropdown.closest(".shop-product-actions")?.querySelector("shopify-variant-selector")?.shadowRoot;
+      const chosen = Array.from(root?.querySelectorAll<HTMLInputElement>(sizeRadio) ?? [])
+        .find(radio => radio.value === dropdown.value);
+      chosen?.click();
     }
     function click(event: Event) {
       const target = event.target as Element;
@@ -264,6 +305,7 @@ function Store({ config }: { config: ShopifyConfig }) {
     el.addEventListener("shopify-render", rendered);
     el.addEventListener("data-loaded", dataLoaded, true);
     el.addEventListener("click", click);
+    el.addEventListener("change", changeSize);
     const observer = new MutationObserver(rendered);
     observer.observe(el, { subtree: true, childList: true });
     if (customElements.get("shopify-store")) render();
@@ -274,7 +316,7 @@ function Store({ config }: { config: ShopifyConfig }) {
       script.onerror = fail;
       document.head.appendChild(script);
     }
-    return () => { controller.abort(); clearTimeout(timeout); script?.remove(); observer.disconnect(); optionObserver.disconnect(); el.removeEventListener("shopify-render", rendered); el.removeEventListener("data-loaded", dataLoaded, true); el.removeEventListener("click", click); el.replaceChildren(); };
+    return () => { controller.abort(); clearTimeout(timeout); script?.remove(); observer.disconnect(); optionObserver.disconnect(); el.removeEventListener("shopify-render", rendered); el.removeEventListener("data-loaded", dataLoaded, true); el.removeEventListener("click", click); el.removeEventListener("change", changeSize); el.replaceChildren(); };
   }, [config]);
   return <><p className="small muted" role="status">{state === "loading" ? "Kínálat betöltése…" : state === "error" ? "A kínálat egy része nem érhető el. Próbáld újra később, vagy nyisd meg a Shopify-áruházat." : state === "empty" ? "Jelenleg nincs termék a webshopban." : "A készletet és az árakat a Shopify szolgáltatja."}</p><div ref={host} />{state === "error" && validShop(config) && <a className="text-link" href={config.domain} target="_blank" rel="noopener noreferrer">Shopify-áruház megnyitása ↗</a>}<p className="small muted mt-6">A fizetés a Shopify biztonságos pénztárában történik.</p><div className="social-links">{config.policies.filter(p => safeExternalUrl(p.url)).map(p => <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer">{p.label} ↗</a>)}</div></>;
 }
