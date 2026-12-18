@@ -864,40 +864,21 @@ main:focus {
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
-  width: 50%;
-  max-width: 230px;
-  container-type: inline-size;
+  width: 100%;
 }
 .shop-product-button-row-single {
   max-width: 115px;
 }
 .shop-product-button-row .button {
-  position: relative;
   min-width: 0;
   min-height: 44px;
-  flex-direction: column;
-  gap: 2px;
-  padding: 5px 2px;
-  font-size: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 4px;
+  font-size: 11px;
 }
 .shop-product-button-row .button svg {
   flex: none;
-}
-@container (min-width: 190px) {
-  .shop-product-button-row .button {
-    flex-direction: row;
-    gap: 4px;
-  }
-}
-@container (max-width: 124px) {
-  .shop-product-button-row:not(.shop-product-button-row-single) .button span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 .shop-product button:disabled {
   cursor: not-allowed;

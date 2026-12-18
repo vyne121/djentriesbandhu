@@ -48,12 +48,17 @@ test("Shopify loads on the shop page and the cart uses the selected variant", as
       const [cart, details] = element.querySelectorAll("button");
       return {
         sideBySide: cart.offsetTop === details.offsetTop && cart.offsetLeft < details.offsetLeft,
+        labelsShown: [cart, details].every(button => {
+          const label = button.querySelector("span:not([hidden])")!;
+          return getComputedStyle(label).clipPath === "none" && label.getBoundingClientRect().width > 1;
+        }),
         width: element.getBoundingClientRect().width,
         available: element.parentElement!.getBoundingClientRect().width,
       };
     });
     expect(layout.sideBySide).toBe(true);
-    expect(layout.width).toBeLessThanOrEqual(layout.available / 2 + 0.5);
+    expect(layout.labelsShown).toBe(true);
+    expect(layout.width).toBeCloseTo(layout.available);
   }
   await expect(cap.getByText("Helyi sapkaleírás")).toBeHidden();
   await page.getByRole("button", { name: "Kosár megnyitása", exact: true }).click();
