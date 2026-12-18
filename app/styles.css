@@ -829,19 +829,6 @@ main:focus {
   margin: 0;
   font-size: clamp(24px, 2.4vw, 30px);
 }
-.shop-product-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-}
-.shop-product-variant {
-  color: var(--muted);
-  font-size: 14px;
-}
-.shop-product-variant[data-variant-title="Default Title"] {
-  display: none;
-}
 .shop-product-price {
   display: block;
   width: fit-content;
@@ -863,6 +850,37 @@ main:focus {
 .shop-product button:disabled {
   cursor: not-allowed;
   opacity: .6;
+}
+.shop-product-details {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(900px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #525252;
+  padding: clamp(16px, 3vw, 32px);
+  color: var(--paper);
+  background: #232323;
+}
+.shop-product-details::backdrop {
+  background: #000c;
+}
+.shop-details-close {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+.shop-details-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: 24px;
+}
+.shop-details-copy > * + * {
+  margin-top: 16px;
 }
 .shop-product-description {
   font-size: 15px;

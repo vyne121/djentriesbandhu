@@ -21,9 +21,25 @@ class TestContext extends HTMLElement {
         media.innerHTML = '<img src="/favicon.svg" alt="Termékfotó">';
       }
       this.selected = isCap ? 'Egy méret' : 'M';
-      const selector = this.querySelector('shopify-variant-selector');
-      if (!isCap) selector.innerHTML = '<label>Méret<select aria-label="Méret"><option>M</option><option>L</option><option>XL</option></select></label>';
-      selector.addEventListener('change', event => { this.selected = event.target.value; this.update(); });
+      this.color = "White";
+      for (const selector of this.querySelectorAll('shopify-variant-selector')) {
+        const root = selector.attachShadow({ mode: "open" });
+        if (isCap) continue;
+        root.innerHTML = `
+          <span part="label">Size</span>
+          <select aria-label="Size" name="size">
+            <option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+          </select>
+          <span part="label">Color: <span part="color-swatch-label">White</span></span>
+          <select aria-label="Color" name="color">
+            <option value="White">White</option><option value="Sand">Sand</option>
+          </select>`;
+        root.addEventListener("change", event => {
+          if (event.target.name === "size") this.selected = event.target.value;
+          if (event.target.name === "color") this.color = event.target.value;
+          this.update();
+        });
+      }
       this.update();
       this.dispatchEvent(new CustomEvent('data-loaded', { detail: { data: {} } }));
       this.dispatchEvent(new CustomEvent('shopify-render', { bubbles: true, composed: true }));
@@ -31,7 +47,15 @@ class TestContext extends HTMLElement {
   }
   update() {
     const available = this.selected !== 'XL';
-    this.querySelector('shopify-data[query="product.selectedOrFirstAvailableVariant.title"]').textContent = this.selected;
+    for (const selector of this.querySelectorAll("shopify-variant-selector")) {
+      const size = selector.shadowRoot.querySelector('[name="size"]');
+      const color = selector.shadowRoot.querySelector('[name="color"]');
+      if (size) size.value = this.selected;
+      if (color) {
+        color.value = this.color;
+        selector.shadowRoot.querySelector('[part="color-swatch-label"]').textContent = this.color;
+      }
+    }
     for (const node of this.querySelectorAll('[shopify-attr--disabled]')) {
       if (node.getAttribute('shopify-attr--disabled') !== '!product.selectedOrFirstAvailableVariant.availableForSale') throw new Error('Unexpected availability binding');
       node.disabled = !available;
